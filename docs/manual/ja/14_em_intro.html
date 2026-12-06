@@ -93,7 +93,7 @@
 <ul>
   <li><p>形状は 1 つで、スタディはいくつでも作れます。同じ空洞の形で、共振モードのスタディとポート解析のスタディを並べることもできます。</p></li>
   <li><p><strong>ボディ 1 つが、材料 1 つの領域</strong>です。鉄・コイル・真空など、材料の違う部分は別のボディにします。ボディの名前が領域の名前になります（<a href="08_bodies.html#names">第 8 章</a>）。</p></li>
-  <li><p>スタディは文書（<code>.emrm</code>）に保存されます。解析の結果とメッシュは、文書の隣の <code>&lt;文書名&gt;.emrm.data</code> フォルダに、解析ごとに残ります。</p></li>
+  <li><p>スタディはプロジェクトファイル（<code>.emrm</code>）に保存されます。解析の結果とメッシュは、プロジェクトファイルの隣の <code>&lt;プロジェクト名&gt;.emrm.data</code> フォルダに、解析ごとに残ります。</p></li>
   <li><p>形状を変えても、スタディの設定は残ります。形状のパラメータを変えて、同じスタディで解き直せます。</p></li>
 </ul>
 
@@ -166,7 +166,7 @@
 <ul>
   <li><p>ボディどうしを重ねません。重なった所は、体積の小さいボディの領域になります。</p></li>
   <li><p>プロパティ パネルで値を変えたら、<span class="ui">［適用］</span>を押します。押さないと、スタディの設定に入りません。</p></li>
-  <li><p>長さは mm、電流は A です。欄には <code>100 A</code>・<code>5 mm</code>・<code>1.3 GHz</code> のように単位を付けて書けます。文書のパラメータを使った式（<code>2*I_main</code>）も書けます（<a href="10_parameters.html">第 10 章</a>）。</p></li>
+  <li><p>長さは mm、電流は A です。欄には <code>100 A</code>・<code>5 mm</code>・<code>1.3 GHz</code> のように単位を付けて書けます。プロジェクトのパラメータを使った式（<code>2*I_main</code>）も書けます（<a href="10_parameters.html">第 10 章</a>）。</p></li>
   <li><p>静磁場・静電場・電子銃では、まわりの空気は自動で作ります（自分で作らない）。共振モードとポート解析では、空洞の内側（真空）をボディで作ります。</p></li>
 </ul>
 
@@ -204,7 +204,7 @@
 </table></div>
 <p>例題は、リボンの<span class="ui">［ファイル］</span>の<span class="ui">［開く］</span>か、起動のときの <code>--open</code> で開きます。</p>
 <pre><code>python -m emrm --open examples\solenoid.emrm</code></pre>
-<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>例題を書き換えて試すときは、先に<span class="ui">［名前を付けて保存］</span>で別の場所に写しておくと、元の例題が残ります。結果は文書の隣の <code>&lt;文書名&gt;.emrm.data</code> フォルダに保存されます。</p></aside>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>例題を書き換えて試すときは、先に<span class="ui">［名前を付けて保存］</span>で別の場所に写しておくと、元の例題が残ります。結果はプロジェクトファイルの隣の <code>&lt;プロジェクト名&gt;.emrm.data</code> フォルダに保存されます。</p></aside>
 
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="13_files.html"><span class="dir">前の章</span>第 13 章 ファイル</a><a class="next" rel="next" href="15_em_first.html"><span class="dir">次の章</span>第 15 章 はじめての電磁場解析（ソレノイド）</a></nav>

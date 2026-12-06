@@ -32,7 +32,7 @@ Walkthroughs of the workflow on YouTube (in Japanese; click an image to open the
 ## Features
 
 - **3D CAD**: constrained and dimensioned sketches, extrude / revolve / sweep / loft, Booleans, fillets and chamfers,
-  patterns and mirrors, parameters. STEP / IGES import and export
+  patterns and mirrors, parameters. STEP / IGES import and export, exchange of parts with EMRM-CAD (`.mcad`)
 - **Studies**: any number of magnetostatic, electrostatic, electron-gun, eigenmode and port-analysis studies on one
   model
 - **Magnetostatics**: iron (linear or saturating with a B-H curve), coils (conductors with a current inlet and outlet,
@@ -41,7 +41,7 @@ Walkthroughs of the workflow on YouTube (in Japanese; click an image to open the
 - **Electrostatics**: electrode potentials (bodies and faces), dielectrics, grounded / zero-charge / symmetry
   boundaries, charges, capacitances between electrodes and the maximum surface field
 - **Electron guns**: space-charge-limited emission from the cathode, electron trajectories, self-consistent iteration
-  of the space charge and the self magnetic field, external fields from a magnetostatic study, beam current,
+  of the space charge and the self magnetic field, external fields from a magnetostatic study or a 3D field map (CSV / HDF5), beam current,
   perveance and emittance
 - **Resonant modes**: frequencies, fields, Q from wall and dielectric losses, R/Q, accelerating voltage, surface
   currents

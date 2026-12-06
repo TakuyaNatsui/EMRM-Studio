@@ -136,7 +136,7 @@
 <p>開発版はコマンドラインから起動します。</p>
 <ol class="steps">
   <li><p>PowerShell でリポジトリのフォルダに移り、<code>$env:PYTHONPATH = "src"</code> としてから <code>python -m emrm</code> を実行します。</p></li>
-  <li><p>空のドキュメント（タブの名前は「無題 1」）のウィンドウが開きます。ここから部品を作ります。</p>
+  <li><p>空のプロジェクト（タブの名前は「無題 1」）のウィンドウが開きます。ここから部品を作ります。</p>
     <figure id="fig-00_window_blank"><a class="zoom" href="images/00_window_blank.png"><img src="images/00_window_blank.png" alt="起動直後の画面。左にブラウザとプロパティ パネル、中央に 3D ビュー、上にリボンがあります。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 0-1</span> 起動直後の画面。左にブラウザとプロパティ パネル、中央に 3D ビュー、上にリボンがあります。</figcaption></figure></li>
 </ol>
 <p>起動のときにオプションで状態を決められます。</p>
@@ -144,16 +144,16 @@
   <caption>主な起動オプション</caption>
   <thead><tr><th>コマンド</th><th>動作</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>python -m emrm --open examples\solenoid.emrm</code></th><td>ドキュメントを開いて起動します。繰り返し指定すると複数を開きます（<code>.emrm</code> のほか mcad の <code>.mcad</code> も開けます）</td></tr>
+    <tr><th scope="row"><code>python -m emrm --open examples\solenoid.emrm</code></th><td>プロジェクトを開いて起動します。繰り返し指定すると複数を開きます（<code>.emrm</code> のほか mcad の <code>.mcad</code> も開けます）</td></tr>
     <tr><th scope="row"><code>python -m emrm --language en</code></th><td>表示言語を英語にします（<code>ja</code> は日本語。既定は日本語）</td></tr>
     <tr><th scope="row"><code>python -m emrm --theme dark</code></th><td>ダークのテーマにします（<code>light</code> は明るいテーマ。既定は明るい）</td></tr>
     <tr><th scope="row"><code>python -m emrm --demo</code></th><td>見本の部品（矩形 → 押し出し → 穴 → フィレット）を作って表示します</td></tr>
     <tr><th scope="row"><code>python -m emrm --data-dir フォルダ</code></th><td>設定・ログ・キャッシュを別のフォルダに置きます（試すだけのとき便利です）</td></tr>
-    <tr><th scope="row"><code>python -m emrm --recover keep</code></th><td>前回の異常終了で残ったドキュメントの扱い（<code>ask</code>・<code>open</code>・<code>overwrite</code>・<code>discard</code>・<code>keep</code>）を、尋ねずに決めます</td></tr>
+    <tr><th scope="row"><code>python -m emrm --recover keep</code></th><td>前回の異常終了で残ったプロジェクトの扱い（<code>ask</code>・<code>open</code>・<code>overwrite</code>・<code>discard</code>・<code>keep</code>）を、尋ねずに決めます</td></tr>
   </tbody>
 </table></div>
 <p>設定とウィンドウの配置は <code>%APPDATA%\EMRM-Studio\</code>、ログとキャッシュは <code>%LOCALAPPDATA%\EMRM-Studio\</code> に保存されます。<code>--data-dir</code> を付けると、その下に作ります。</p>
-<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>コマンドラインだけで使う機能（ドキュメントの再計算の確認・STEP への変換）は<a href="28_automation.html">第 28 章</a>にあります。</p></aside>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>コマンドラインだけで使う機能（プロジェクトの再計算の確認・STEP への変換）は<a href="28_automation.html">第 28 章</a>にあります。</p></aside>
 
 <h2 id="first-run">初回起動の質問</h2>
 <p>初めて起動すると、ウィンドウの上に「普段使っている CAD」を 1 つだけ尋ねるダイアログが出ます。マウスで視点を動かす操作を、その CAD に合わせるための質問です。</p>
@@ -166,7 +166,7 @@
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p><span class="ui">［Inventor 風］</span>では、マウスの動きが Inventor と同じです。中ドラッグで画面移動、<kbd>Shift</kbd> を押しながら中ドラッグでオービット、ホイールでズーム（前に回すとズームアウト）です。</p></aside>
 
 <h2 id="samples">試用の題材</h2>
-<p>リポジトリの <code>samples/</code> フォルダに、CAD の機能を試すためのドキュメントを置いてあります（電磁場解析の例題は <code>examples/</code> にあります。<a href="14_em_intro.html#examples">第 14 章</a>）。<span class="ui">［開く］</span>か、起動のときの <code>--open</code> で開きます。いちど開いた（保存した）ドキュメントは、リボンの<span class="ui">［ファイル］</span>の<span class="ui">［最近使ったドキュメント］</span>からも開けます（<a href="01_screen.html#qat-recent">第 1 章</a>）。</p>
+<p>リポジトリの <code>samples/</code> フォルダに、CAD の機能を試すためのプロジェクトを置いてあります（電磁場解析の例題は <code>examples/</code> にあります。<a href="14_em_intro.html#examples">第 14 章</a>）。<span class="ui">［開く］</span>か、起動のときの <code>--open</code> で開きます。いちど開いた（保存した）プロジェクトは、リボンの<span class="ui">［ファイル］</span>の<span class="ui">［最近使ったプロジェクト］</span>からも開けます（<a href="01_screen.html#qat-recent">第 1 章</a>）。</p>
 <pre><code>python -m emrm --open samples/plate_with_holes.mcad</code></pre>
 <figure id="fig-00_window_sample"><a class="zoom" href="images/00_window_sample.png"><img src="images/00_window_sample.png" alt="plate_with_holes.mcad を開いたところ。ブラウザにフィーチャが並び、ビューに板が出ます。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 0-3</span> <code>plate_with_holes.mcad</code> を開いたところ。ブラウザにフィーチャが並び、ビューに板が出ます。</figcaption></figure>
 <div class="table-wrap"><table>

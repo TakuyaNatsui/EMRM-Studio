@@ -78,6 +78,7 @@
 <li><a href="#particles"><span class="secno">24.3</span> 粒子の終わり方</a></li>
 <li><a href="#symmetry"><span class="secno">24.4</span> 対称面</a></li>
 <li><a href="#magnetic-field"><span class="secno">24.5</span> 磁場</a></li>
+<li class="sub"><a href="#field-map">3 次元の磁場マップ</a></li>
 <li><a href="#self-field"><span class="secno">24.6</span> 空間電荷と自己磁場</a></li>
 <li class="sub"><a href="#closure">ビームの電流の閉じ方</a></li>
 <li><a href="#mesh"><span class="secno">24.7</span> メッシュ</a></li>
@@ -152,12 +153,13 @@
 <h2 id="magnetic-field"><span class="secno">24.5</span> 磁場</h2>
 <p>ビームにかける外部磁場は、<span class="path">リボンの<span class="ui">［物理］</span>タブ → <span class="ui">［励磁］</span>パネル → <span class="ui">［磁場］</span></span>で選びます。外部磁場はビームの影響を受けないとして、最初に一度だけメッシュの節点へ写します。</p>
 <div class="table-wrap"><table>
-  <caption>磁場の<span class="ui">［出典］</span></caption>
-  <thead><tr><th>出典</th><th>内容</th></tr></thead>
+  <caption>磁場の<span class="ui">［元データ］</span></caption>
+  <thead><tr><th>元データ</th><th>内容</th></tr></thead>
   <tbody>
     <tr><th scope="row"><span class="ui">［なし］</span></th><td>外部磁場なし（既定）</td></tr>
-    <tr><th scope="row"><span class="ui">［静磁場のスタディ］</span></th><td>同じ文書の静磁場のスタディの最新の結果。座標は同じです。<span class="ui">［倍率］</span>で磁場を定数倍できます（鉄が飽和するときは、電流を変えて解き直します）</td></tr>
+    <tr><th scope="row"><span class="ui">［静磁場のスタディ］</span></th><td>同じプロジェクトの静磁場のスタディの最新の結果。座標は同じです。<span class="ui">［倍率］</span>で磁場を定数倍できます（鉄が飽和するときは、電流を変えて解き直します）</td></tr>
     <tr><th scope="row"><span class="ui">［軸上の磁場（表）］</span></th><td>軸の上の磁場の表から、2 次の近軸の展開で軸のまわりの磁場を作ります。<span class="ui">［軸］</span>と軸の点を選び、表には 1 行に位置 [mm] と B [T] を書きます</td></tr>
+    <tr><th scope="row"><span class="ui">［3 次元の磁場マップ（ファイル）］</span></th><td>ファイルの 3 次元の磁場マップ（<a href="#field-map">下</a>）。別のプロジェクトの静磁場の結果や、ほかのコードで作った磁場を使います</td></tr>
   </tbody>
 </table></div>
 <ul>
@@ -165,6 +167,31 @@
   <li><p>結果があるときは、その最新の結果をそのまま使います。コイルの電流などを変えたら、静磁場のスタディを解き直してください。</p></li>
   <li><p>電子銃のメッシュの節点のうち、静磁場の解析領域の外の節点の磁場は 0 になります（ログに出ます）。</p></li>
 </ul>
+
+<h3 id="field-map">3 次元の磁場マップ</h3>
+<p>別のプロジェクトで設計したマグネットの磁場や、ほかのコードで計算した磁場は、直交格子の 3 次元の磁場マップとして読み込みます。</p>
+<ol>
+  <li><p>マグネットのプロジェクトで静磁場の結果を開き、<span class="path">リボンの<span class="ui">［結果］</span>タブ → <span class="ui">［評価］</span>パネル → <span class="ui">［フィールドマップ］</span></span>で磁場を書き出します。範囲は電子銃のビームの通る所を覆い、間隔は磁場の変化の長さより十分小さくします。形式は CSV か HDF5 です（HDF5 のほうが小さく、速く読めます）。</p></li>
+  <li><p>電子銃のプロジェクトで<span class="path">リボンの<span class="ui">［物理］</span>タブ → <span class="ui">［励磁］</span>パネル → <span class="ui">［磁場］</span></span>を開き、<span class="ui">［元データ］</span>を<span class="ui">［3 次元の磁場マップ（ファイル）］</span>にします。</p></li>
+  <li><p><span class="ui">［読み込む］</span>をクリックし、書き出したファイルを選びます。読み込むと、フォームにファイルの名前・点の数・範囲が出ます。</p></li>
+  <li><p>マップの座標が電子銃の模型の座標とずれているときは、<span class="ui">［マップのずれ X］</span>・<span class="ui">［Y］</span>・<span class="ui">［Z］</span>に、マップの原点を置く位置を書きます（マップの座標 + ずれ = 模型の座標）。<span class="ui">［倍率］</span>で磁場を定数倍できます。</p></li>
+</ol>
+<div class="table-wrap"><table>
+  <caption>読み込めるファイル</caption>
+  <thead><tr><th>形式</th><th>内容</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">EMRM-Studio の<span class="ui">［フィールドマップ］</span>（CSV・HDF5）</th><td>そのまま読めます。解析領域の外の点（空欄）の磁場は 0 になります</td></tr>
+    <tr><th scope="row">Opera の table（<code>.table</code>）</th><td>見出しの列の名前（X・Y・Z・BX・BY・BZ）と単位（<code>[MM]</code>・<code>[GAUSS]</code> など）で読みます</td></tr>
+    <tr><th scope="row">見出しのある表（CSV・空白区切り）</th><td>列 <code>x [mm]</code>・<code>y [mm]</code>・<code>z [mm]</code>・<code>Bx [T]</code>・<code>By [T]</code>・<code>Bz [T]</code> のように、名前と単位で選びます。H の列（<code>Hx [A/m]</code> など）しか無ければ B = μ0H にします</td></tr>
+    <tr><th scope="row">見出しの無い表</th><td>6 列の <code>x y z Bx By Bz</code>（mm・T）。注釈の行 <code># units: cm gauss</code> で単位を変えられます</td></tr>
+  </tbody>
+</table></div>
+<ul>
+  <li><p>点は直交格子に並べます（各軸の座標の組み合わせが全部そろう。間隔は等しくなくてもかまいません。点の順は問いません）。</p></li>
+  <li><p>読み込んだマップはプロジェクトの中に保存されます。元のファイルを消したり、プロジェクトを別の PC に移したりしても、同じ磁場で解けます。マグネットを直したら、書き出し直して読み込み直してください。</p></li>
+  <li><p>マップの点の間の磁場は、まわりの 8 点から三線形補間で求めます。マップの外の節点の磁場は 0 になります（ログに出ます）。</p></li>
+</ul>
+<aside class="tip" role="note"><p class="callout-title">ヒント</p><p>同じプロジェクトの静磁場のスタディを直接使うと、解くたびに電子銃のメッシュの全部の節点で静磁場の解を評価します（30 万点で十数秒）。磁場マップの補間は 1 秒もかかりません。マグネットを決めた後に電子銃を何度も解くときは、磁場マップのほうが速く、マグネットのプロジェクトを開かなくても解けます。</p></aside>
 
 <h2 id="self-field"><span class="secno">24.6</span> 空間電荷と自己磁場</h2>
 <p>ビームの電荷は電位を押し下げ（空間電荷）、ビームの電流は磁場をつくります（自己磁場）。どちらも<span class="path">リボンの<span class="ui">［解析］</span>タブ → <span class="ui">［設定］</span>パネル → <span class="ui">［解析の設定］</span></span>で切り替えられます。</p>
@@ -204,7 +231,7 @@
 <p>軌道は、断面・表面・3D の矢印のどの表示にも重なります。<span class="path">リボンの<span class="ui">［結果］</span>タブ → <span class="ui">［表示］</span>パネル → <span class="ui">［軌道］</span></span>か、<span class="ui">［結果の表示］</span>パネルで変えます。</p>
 <ul>
   <li><p><span class="ui">［断面の近くだけ］</span>（既定）: 断面の表示では、出発点が断面の近くの軌道だけを描きます。切ると全部を描きます。</p></li>
-  <li><p><span class="ui">［色］</span>: 一色・エネルギー・電流・着地先の電極。断面の色分けを切ると、軌道の色の凡例が出ます。</p></li>
+  <li><p><span class="ui">［色］</span>: 一色・エネルギー・電流・着地先の電極。一色でなければ、軌道の色の凡例が出ます。電位などの場の凡例が右端に出ているときは、その左に並びます。</p></li>
   <li><p><span class="ui">［本数の上限］</span>: 描く軌道の本数の上限（対称面の鏡像も数えます）。</p></li>
 </ul>
 <div class="figrow">
@@ -220,6 +247,7 @@
   <thead><tr><th>行</th><th>内容</th></tr></thead>
   <tbody>
     <tr><th scope="row"><span class="ui">［ビーム電流］</span></th><td>放出の全電流</td></tr>
+    <tr><th scope="row"><span class="ui">［放出電流］</span>・<span class="ui">［放出の電流密度の最大 [A/cm²]］</span>（放出面ごと）</th><td>放出面が 2 つ以上あるときに、放出面の名前を付けて出ます。放出面ごとの放出電流の合計がビーム電流です</td></tr>
     <tr><th scope="row"><span class="ui">［パービアンス [µP]］</span></th><td>ビーム電流 / V<sup>3/2</sup>。V は<span class="ui">［加速電圧 [V]］</span>（最も高い電極と陰極の電位の差）</td></tr>
     <tr><th scope="row"><span class="ui">［放出の電流密度の最大 [A/cm²]］</span></th><td>陰極の面の電流密度の最大</td></tr>
     <tr><th scope="row"><span class="ui">［外面から出る電流］</span>・<span class="ui">［着地の電流］</span></th><td>どこへ行ったか。合計はビーム電流です</td></tr>

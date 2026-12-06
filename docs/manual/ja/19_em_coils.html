@@ -94,7 +94,7 @@
     <tr><th scope="row"><span class="ui">［ボディ］</span></th><td>電流を流すボディ（複数可）。一覧のチェックか、<span class="ui">［3D で選ぶ］</span>の間の 3D ビューのクリックで入れる・外す</td></tr>
     <tr><th scope="row"><span class="ui">［コイルの形］</span></th><td><span class="ui">［ループ（軸と向き）］</span>・<span class="ui">［ループ（断面と電流の向き）］</span>・<span class="ui">［端子付き］</span></td></tr>
     <tr><th scope="row"><span class="ui">［巻き方］</span></th><td><span class="ui">［多数巻き（stranded）］</span>・<span class="ui">［一体導体（solid）］</span></td></tr>
-    <tr><th scope="row"><span class="ui">［巻数］</span>・<span class="ui">［1 ターンの電流］</span></th><td>巻線の断面を貫くターン数（モデル全体の値）と、導線 1 本の電流（<code>100 A</code>・<code>2*I_main</code> など）</td></tr>
+    <tr><th scope="row"><span class="ui">［巻数］</span>・<span class="ui">［1 ターンの電流］</span></th><td>巻線の断面を貫くターン数（モデル全体の値。整数のほか、パラメータの名前や式 <code>N</code>・<code>2*N</code> も書けます）と、導線 1 本の電流（<code>100 A</code>・<code>2*I_main</code> など。単位を省いた <code>100</code> は <code>100 A</code> になります。<code>100 mm</code> のように別の単位を書くとエラーです）</td></tr>
     <tr><th scope="row"><span class="ui">［向き］</span>・<span class="ui">［コイルの軸］</span></th><td>ループのとき。右ねじか逆、軸の向き（X・Y・Z・任意の向き）と、軸が通る点</td></tr>
   </tbody>
 </table></div>
@@ -102,7 +102,7 @@
 <h2 id="loop"><span class="secno">19.2</span> ループのコイル</h2>
 <p>ソレノイド・パンケーキ・レーストラックのように、電流が軸のまわりを一周して閉じるコイルです。入口・出口はありません。コイルのボディの中で軸のまわりを一周する電流の路を、自動で求めます（導電の問題を解き、その向きに電流を流します）。そのため、<strong>軸がボディの穴を通ること</strong>が条件です。</p>
 <p>軸の向きは X・Y・Z か<span class="ui">［任意の向き］</span>を選び、軸の点で位置を決めます（軸の点は穴の中のどこでもかまいません）。四極電磁石の 45° 傾いたコイルのように、座標軸に平行でない軸も使えます。</p>
-<p><span class="ui">［3D で軸を取る］</span>を押してから、3D ビューで次のどれかをクリックすると、その軸が欄に入ります（文書は<span class="ui">［適用］</span>で変わります）。</p>
+<p><span class="ui">［3D で軸を取る］</span>を押してから、3D ビューで次のどれかをクリックすると、その軸が欄に入ります（プロジェクトは<span class="ui">［適用］</span>で変わります）。</p>
 <ul>
   <li><p>円・円弧・楕円のエッジ: 中心を通り、円の面に垂直な軸</p></li>
   <li><p>直線のエッジ（作業軸も）: その直線</p></li>

@@ -155,9 +155,9 @@
   <thead><tr><th>文</th><th>原因と対処</th></tr></thead>
   <tbody>
     <tr><th scope="row">… を開けませんでした: ファイルが見つかりません。移動または削除された可能性があります</th><td>パスが違うか、ファイルが移動しています。ファイルの場所を確かめます。コマンドラインでは <code>--open</code> のパスです</td></tr>
-    <tr><th scope="row">ファイル … は壊れているか、.mcad のドキュメントではありません。同じフォルダにバックアップ（.bak）があれば、そちらを開いてください</th><td>同じフォルダの <code>名前.mcad.bak</code> は、そのまま開けます（<span class="ui">［開く］</span>のファイル名の欄に、名前を入力します）。拡張子を <code>.mcad</code> にしたコピーを作って開いてもかまいません。自動回復の写しが残っていれば、起動のときの復旧でも取り戻せます（<a href="13_files.html#recovery">第 13 章</a>）</td></tr>
+    <tr><th scope="row">ファイル … は壊れているか、プロジェクトファイル（.emrm・.mcad）ではありません。同じフォルダにバックアップ（.bak）があれば、そちらを開いてください</th><td>同じフォルダの <code>名前.mcad.bak</code> は、そのまま開けます（<span class="ui">［開く］</span>のファイル名の欄に、名前を入力します）。拡張子を <code>.mcad</code> にしたコピーを作って開いてもかまいません。自動回復の写しが残っていれば、起動のときの復旧でも取り戻せます（<a href="13_files.html#recovery">第 13 章</a>）</td></tr>
     <tr><th scope="row">ファイルは新しい版で書かれています（形式 …。このアプリが読めるのは … まで）</th><td>新しい mcad で保存されたファイルです。mcad を新しい版にします</td></tr>
-    <tr><th scope="row">ディスクの空きが足りないため、このドキュメントを開けません</th><td>文の中のフォルダに空きを作ってから、もう一度開きます</td></tr>
+    <tr><th scope="row">ディスクの空きが足りないため、このプロジェクトを開けません</th><td>文の中のフォルダに空きを作ってから、もう一度開きます</td></tr>
     <tr><th scope="row">ファイルが安全のための上限を超えています</th><td>異常に大きいか、壊れたファイルです。出どころを確かめます</td></tr>
     <tr><th scope="row">ファイルにインポートできる形状がありません</th><td>形状のない STEP（ラベルだけなど）です。元の CAD から、形状を含めて書き出し直します</td></tr>
     <tr><th scope="row">STEP ファイルの読込に失敗しました／IGES・BREP ファイルの読込に失敗しました</th><td>壊れたファイル、または対応しない内容です。元の CAD で、別のプロトコル（AP 203・214・242）や別の形式（IGES・BREP）で書き出し直します</td></tr>
@@ -170,7 +170,7 @@
 </table></div>
 
 <h2 id="save-fail"><span class="secno">29.5</span> 保存できない</h2>
-<p>保存に失敗しても、ドキュメントは開いたままで、編集の内容は失われません。理由を直して、もう一度保存します。</p>
+<p>保存に失敗しても、プロジェクトは開いたままで、編集の内容は失われません。理由を直して、もう一度保存します。</p>
 <div class="table-wrap"><table>
   <caption>保存のときの文</caption>
   <thead><tr><th>文</th><th>原因と対処</th></tr></thead>
@@ -205,14 +205,14 @@
   <li><p><span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［オプション］</span></span>を開き、<span class="ui">［形状エンジン］</span>ページの<span class="ui">［ワーカーごとのメモリ上限（MB）］</span>を確かめます。既定は、このコンピュータの物理メモリの 60%（最小 4 GB）です。<code>0</code> は上限なしです。</p>
     <figure id="fig-19_options_engine"><a class="zoom" href="images/19_options_engine.png"><img src="images/19_options_engine.png" alt="［形状エンジン］ページ。メモリ上限・取り込みの打ち切り・大きさの上限があります。" width="760" height="532" loading="lazy"></a><figcaption><span class="figno">図 29-8</span> <span class="ui">［形状エンジン］</span>ページ。メモリ上限・取り込みの打ち切り・大きさの上限があります。</figcaption></figure></li>
   <li><p>値を大きくして<span class="ui">［OK］</span>を押し、mcad を起動し直します。</p></li>
-  <li><p>それでも足りないときは、ほかのドキュメントとアプリを閉じるか、元の CAD でモデルを分けて書き出します。<span class="ui">［画面］</span>ページの<span class="ui">［表示メッシュのメモリ（MB）］</span>は、表示用の別のメモリです。</p></li>
+  <li><p>それでも足りないときは、ほかのプロジェクトとアプリを閉じるか、元の CAD でモデルを分けて書き出します。<span class="ui">［画面］</span>ページの<span class="ui">［表示メッシュのメモリ（MB）］</span>は、表示用の別のメモリです。</p></li>
 </ol>
 
 <h2 id="engine-stop"><span class="secno">29.8</span> 形状エンジンが止まったとき</h2>
-<p>計算を受け持つ別のプロセス（形状エンジン）が止まることがあります。1 回なら、予備に切り替えて続けます（知らせ「形状エンジンを再起動しました」）。ドキュメントは失われません。</p>
+<p>計算を受け持つ別のプロセス（形状エンジン）が止まることがあります。1 回なら、予備に切り替えて続けます（知らせ「形状エンジンを再起動しました」）。プロジェクトは失われません。</p>
 <ul>
   <li><p>特定のフィーチャで止まったときは、「形状エンジンがフィーチャ … で異常終了しました。変更するまでこのフィーチャを飛ばします」と出ます。そのフィーチャの値を変えると、もう一度計算します。同じ形で止まるときは、値を変えるか、<span class="ui">［抑制］</span>します。</p></li>
-  <li><p>繰り返し止まると、<span class="ui">［形状エンジンが止まりました］</span>のダイアログが出ます。ドキュメントを保存して、<span class="ui">［エンジンを再起動］</span>を押します。止まり続けるときは、<span class="ui">［診断情報をコピー］</span>で内容をコピーして、<a href="#report">問い合わせ</a>に添えます。</p></li>
+  <li><p>繰り返し止まると、<span class="ui">［形状エンジンが止まりました］</span>のダイアログが出ます。プロジェクトを保存して、<span class="ui">［エンジンを再起動］</span>を押します。止まり続けるときは、<span class="ui">［診断情報をコピー］</span>で内容をコピーして、<a href="#report">問い合わせ</a>に添えます。</p></li>
   <li><p>「mcad の起動後にアプリケーションのファイルが変更されたため、ジオメトリ エンジンを起動できません。mcad を再起動してください」と出たときは、mcad を終了して起動し直します。</p></li>
   <li><p>「スケッチのソルバのプロセスが止まりました」は、スケッチを解くプロセスが止まったことです。スケッチを開き直します。</p></li>
 </ul>
@@ -225,7 +225,7 @@
   <li><p><strong>値を入れている間が重いとき</strong>: <span class="ui">［ライブプレビュー］</span>ページの<span class="ui">［ライブプレビュー］</span>を切ると、確定してから計算します（再起動の後に効きます）。</p></li>
   <li><p><strong>ビューが重いとき</strong>: <span class="ui">［3D ビュー］</span>ページの<span class="ui">［表示の品質］</span>を<span class="ui">［粗い］</span>に、<span class="ui">［アンチエイリアスのサンプル数］</span>を小さく（再起動の後に効きます）します。<span class="ui">［透明］</span>や<span class="ui">［断面図］</span>を終えるのも効きます。</p></li>
   <li><p><strong><span class="ui">［エラーを検索］</span>が遅いとき</strong>: 穴の多い形では、<span class="ui">［自己交差を調べる］</span>のチェックを外すと速くなります。</p></li>
-  <li><p><strong>開くのが遅いとき</strong>: 同梱キャッシュのあるドキュメントは、すぐ表示されます（<a href="13_files.html#storage-cache">第 13 章</a>）。</p></li>
+  <li><p><strong>開くのが遅いとき</strong>: 同梱キャッシュのあるプロジェクトは、すぐ表示されます（<a href="13_files.html#storage-cache">第 13 章</a>）。</p></li>
   <li><p><strong>起動が遅いとき</strong>: 起動のたびに、OpenGL の検査（約 2 秒）と、計算のプロセスの起動があります。メモリが少ないときは、<span class="ui">［形状エンジン］</span>ページの<span class="ui">［ワーカーのプロセス］</span>を<span class="ui">［省メモリ］</span>にします（メモリは減りますが、止まったあとの復帰が遅くなります）。</p></li>
 </ul>
 
@@ -255,7 +255,7 @@
     <tr><th scope="row">大きな形</th><td>穴が千個を超える板などでは、<span class="ui">［エラーを検索］</span>の自己交差の検査が十数秒かかります</td></tr>
     <tr><th scope="row">JIS の穴・ねじの寸法</th><td>下穴径（JIS B 1004）・ピッチ（JIS B 0205）の表は、規格の本文では確認していません（二次の情報です）。実際の設計では、手元の規格と照合します</td></tr>
     <tr><th scope="row">参照の付き方</th><td>結合・分割などで分かれたボディの面やエッジへの参照は、上流の形を大きく変えると、別の面に付き換わらずに、見つからなくなることがあります（<a href="#refs">参照が見つからないとき</a>）</td></tr>
-    <tr><th scope="row">古いドキュメント</th><td>作業平面・軸・UCS の向きと原点の基準を、Inventor に合わせて変えました。以前の mcad で作ったドキュメントでは、曲線に垂直な平面・エッジを使う平面や軸などの向きや位置が、変わることがあります。開いたら、作業フィーチャを確かめます</td></tr>
+    <tr><th scope="row">古いプロジェクト</th><td>作業平面・軸・UCS の向きと原点の基準を、Inventor に合わせて変えました。以前の mcad で作ったプロジェクトでは、曲線に垂直な平面・エッジを使う平面や軸などの向きや位置が、変わることがあります。開いたら、作業フィーチャを確かめます</td></tr>
     <tr><th scope="row">自動化</th><td>スクリプトのファイルを実行する <code>python -m mcad run</code> と、マクロの再生の画面は、未対応です（<a href="28_automation.html">第 28 章</a>）</td></tr>
     <tr><th scope="row">実機での確認</th><td>ネットワーク ドライブ・OneDrive の下でのロック、タッチパッドの操作感、コマンド検索・ミニ ツールバーの使い心地は、実際の環境では確認が済んでいません</td></tr>
     <tr><th scope="row">範囲外</th><td>アセンブリ・図面・解析の機能は、今の mcad にはありません</td></tr>
@@ -270,10 +270,10 @@
     <figure id="fig-19_about"><a class="zoom" href="images/19_about.png"><img src="images/19_about.png" alt="［EMRM-Studio について］のダイアログ。版の表を、そのまま伝えます。" width="720" height="400" loading="lazy"></a><figcaption><span class="figno">図 29-9</span> <span class="ui">［EMRM-Studio について］</span>のダイアログ。版の表を、そのまま伝えます。</figcaption></figure></li>
   <li><p><strong>知らせの履歴</strong>を保存します。<span class="ui">［通知］</span>のダイアログで、<span class="ui">［保存］</span>を押すと、全部の知らせをテキスト ファイルに書き出せます。</p></li>
   <li><p><strong>ログ</strong>を渡します。<span class="ui">［通知］</span>の<span class="ui">［ログ］</span>のタブで、アプリのログ（<code>gui.log</code>）を読めます。ファイルは <code>%LOCALAPPDATA%\mcad\logs\</code> にあり、形状エンジンのログ（<code>worker-番号.log</code>・<code>worker-番号.out</code>）と、異常終了の記録（<code>crash-番号.txt</code>）も、同じフォルダにあります。</p></li>
-  <li><p><strong>ドキュメントとファイル</strong>があれば渡します。問題が起きる <code>.mcad</code>（と、取り込んだ元のファイル）と、画面の写真です。</p></li>
+  <li><p><strong>プロジェクトとファイル</strong>があれば渡します。問題が起きる <code>.mcad</code>（と、取り込んだ元のファイル）と、画面の写真です。</p></li>
   <li><p>形状エンジンが止まったときは、<span class="ui">［診断情報をコピー］</span>の内容を添えます。</p></li>
 </ol>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>ドキュメントとログには、部品の形のほか、作成者の名前（既定は Windows のユーザー名）、ファイルのパス、コメントが入ることがあります。社外に渡す前に、内容を確かめます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>プロジェクトとログには、部品の形のほか、作成者の名前（既定は Windows のユーザー名）、ファイルのパス、コメントが入ることがあります。社外に渡す前に、内容を確かめます。</p></aside>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>ヘルプの<span class="ui">［ユーザーマニュアル］</span>（<span class="ui">［ユーザーマニュアル］</span>）と、リボンのボタンに置いて押す <kbd>F1</kbd>（<span class="ui">［ヘルプ］</span>）で、コマンドの説明を読めます（<a href="00_intro.html#help">はじめに</a>）。コマンドの場所を忘れたときは、<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>のコマンド検索で探せます。</p></aside>
 
 </article>

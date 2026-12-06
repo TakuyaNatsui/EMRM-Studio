@@ -138,7 +138,7 @@
 </ul>
 
 <h3 id="dialog-follow">開いたままビューを操作する</h3>
-<p>表は、ドキュメントが変わると読み直されます。表を開いたまま、スケッチの寸法を変えたり、<kbd>Ctrl</kbd>+<kbd>Z</kbd> で元に戻したりすると、表の値と式がすぐに変わります。</p>
+<p>表は、プロジェクトが変わると読み直されます。表を開いたまま、スケッチの寸法を変えたり、<kbd>Ctrl</kbd>+<kbd>Z</kbd> で元に戻したりすると、表の値と式がすぐに変わります。</p>
 <ol class="steps">
   <li><p>パラメータの表を開いたまま、ブラウザの<span class="ui doc">［穴の列のスケッチ］</span>をダブルクリックします。スケッチの編集に入っても、表は開いたままです。</p></li>
   <li><p>水平距離の寸法（<code>15.00 mm</code>）をダブルクリックし、入力欄に <code>25 mm</code> と入力して <kbd>Enter</kbd> を押します。</p>
@@ -180,8 +180,8 @@
   </tbody>
 </table></div>
 <ul>
-  <li><p><span class="ui">［数値を追加］</span>で作ると、文書の長さの単位（<code>mm</code>）の <code>1</code> になります。型を変えたときに、式が追加した直後の既定の式のままなら、新しい型の既定の式（<code>1</code>・<code>1 deg</code>・<code>true</code>）に替わります。</p></li>
-  <li><p><strong>単位を替えても、式の数は変わりません。</strong>式が<code>10 mm</code>・<code>10</code>・<code>-2.5 in</code>のように数だけ（名前も演算も含まない）なら、次元の違う単位にも数をそのままに単位だけを付け替えます。<code>10 mm</code>は<code>deg</code>で<code>10 deg</code>、<code>ul</code>で<code>10</code>、<span class="ui">［整数］</span>で<code>10</code>になります（<span class="ui">［整数］</span>にできるのは数が整数のときだけで、<code>10.5 mm</code>は<span class="ui">［整数］</span>にできません）。<code>mm</code>から<code>in</code>のように同じ次元の単位（<code>mm</code>と<code>in</code>など）は、パラメータごとには持てません。選んでも何も替わらず、式も表示も文書の単位のままで、コンボボックスも元の単位に戻ります。長さの表示を替えるには、リボンの<span class="ui">［ツール］</span>タブ →<span class="ui">［オプション］</span>パネル →<span class="ui">［単位と精度］</span>で文書の単位を替えます。</p></li>
+  <li><p><span class="ui">［数値を追加］</span>で作ると、プロジェクトの長さの単位（<code>mm</code>）の <code>1</code> になります。型を変えたときに、式が追加した直後の既定の式のままなら、新しい型の既定の式（<code>1</code>・<code>1 deg</code>・<code>true</code>）に替わります。</p></li>
+  <li><p><strong>単位を替えても、式の数は変わりません。</strong>式が<code>10 mm</code>・<code>10</code>・<code>-2.5 in</code>のように数だけ（名前も演算も含まない）なら、次元の違う単位にも数をそのままに単位だけを付け替えます。<code>10 mm</code>は<code>deg</code>で<code>10 deg</code>、<code>ul</code>で<code>10</code>、<span class="ui">［整数］</span>で<code>10</code>になります（<span class="ui">［整数］</span>にできるのは数が整数のときだけで、<code>10.5 mm</code>は<span class="ui">［整数］</span>にできません）。<code>mm</code>から<code>in</code>のように同じ次元の単位（<code>mm</code>と<code>in</code>など）は、パラメータごとには持てません。選んでも何も替わらず、式も表示もプロジェクトの単位のままで、コンボボックスも元の単位に戻ります。長さの表示を替えるには、リボンの<span class="ui">［ツール］</span>タブ →<span class="ui">［オプション］</span>パネル →<span class="ui">［単位と精度］</span>でプロジェクトの単位を替えます。</p></li>
   <li><p><code>W * 2</code>のように名前や演算を含む式は書き換えません。次元が合わなくなるときは（例: 式が <code>W * 2</code> のパラメータ <code>Z</code> を deg にする）「式 W * 2 は長さなので、'Z' を deg にできません。先に式を直してください。」と出て、単位は元のままです。そのパラメータを読む別のパラメータ・寸法・フィーチャの欄が壊れるときも、壊れる欄の名前（<code>B</code>・<code>スケッチ1.d0</code>など）を挙げて断ります。先に式を直してから単位を選びます。テキストや真偽値の式を数の単位にするときも同じです。</p></li>
   <li><p>個数の欄（パターンの<span class="ui">［個数］</span>など）にも、<code>n</code> や <code>n + 1</code> のように名前と式を書けます。個数の型は<span class="ui">［整数］</span>です。</p></li>
   <li><p>ユーザー パラメータを消すには、行を選んで<span class="ui">［削除］</span>を押します。式から読まれていないものを全部まとめて消すには<span class="ui">［未使用を消去］</span>です。式から読まれているパラメータは、使っている欄の名前が出て、消せません。</p></li>
@@ -193,10 +193,10 @@
 <ul>
   <li><p>行は複数選んでもかまいません。連なった行は塊のまま動き、先頭・末尾に着いた行はそこで止まります。動く行が無いときは、ボタンが無効になります。</p></li>
   <li><p>動かせるのは<span class="ui">［ユーザー パラメータ］</span>だけです。<span class="ui">［モデル パラメータ］</span>・<span class="ui">［参照パラメータ］</span>（寸法やフィーチャから来る行）は動かせません（これらを選んでいるとボタンは無効です）。</p></li>
-  <li><p>文書全体のパラメータと、部品ごとのパラメータは別々の並びです。行は同じ並びの中でだけ動き、もう一方の並びの行とは入れ替わりません。</p></li>
-  <li><p>文書全体の並びの末尾の行を<span class="ui">［下へ］</span>、部品の並びの先頭の行を<span class="ui">［上へ］</span>で動かそうとしても、ボタンは無効です（ポインタを載せると理由が出ます）。</p></li>
+  <li><p>プロジェクト全体のパラメータと、部品ごとのパラメータは別々の並びです。行は同じ並びの中でだけ動き、もう一方の並びの行とは入れ替わりません。</p></li>
+  <li><p>プロジェクト全体の並びの末尾の行を<span class="ui">［下へ］</span>、部品の並びの先頭の行を<span class="ui">［上へ］</span>で動かそうとしても、ボタンは無効です（ポインタを載せると理由が出ます）。</p></li>
   <li><p>名前で絞り込んでいる間は、隣の行が見えないので<span class="ui">［上へ］</span>・<span class="ui">［下へ］</span>は無効です。絞り込みを消してから動かします。</p></li>
-  <li><p>順番は文書に保存され、<span class="ui">［元に戻す］</span>で戻せます。<span class="ui">［CSV をエクスポート］</span>の行の順も、表と同じです。</p></li>
+  <li><p>順番はプロジェクトに保存され、<span class="ui">［元に戻す］</span>で戻せます。<span class="ui">［CSV をエクスポート］</span>の行の順も、表と同じです。</p></li>
 </ul>
 
 <h2 id="expression"><span class="secno">10.5</span> 式の書き方</h2>
@@ -219,7 +219,7 @@
   <caption>使える関数</caption>
   <thead><tr><th>関数</th><th>内容</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>sin</code> <code>cos</code> <code>tan</code></th><td>三角関数。引数は角度（<code>30 deg</code>）か、裸の数（文書の角度の単位）。結果は単位なしの数</td></tr>
+    <tr><th scope="row"><code>sin</code> <code>cos</code> <code>tan</code></th><td>三角関数。引数は角度（<code>30 deg</code>）か、裸の数（プロジェクトの角度の単位）。結果は単位なしの数</td></tr>
     <tr><th scope="row"><code>asin</code> <code>acos</code> <code>atan</code> <code>atan2</code></th><td>逆三角関数。結果は角度</td></tr>
     <tr><th scope="row"><code>sqrt</code> <code>abs</code></th><td>平方根・絶対値（単位を保ちます。<code>sqrt(W^2 + H^2)</code>）</td></tr>
     <tr><th scope="row"><code>min</code> <code>max</code></th><td>引数（2 つ以上）の最小・最大</td></tr>
@@ -229,7 +229,7 @@
 </table></div>
 <ul>
   <li><p><strong>単位が合う式だけが通ります。</strong>長さ + 長さ、長さ / 長さ（単位のない数）、長さ * 数は通りますが、<code>10 mm + 5 deg</code> は誤りです。数と単位の間に <code>*</code>・<code>/</code>・<code>^</code> を使うときは、<code>5 N*m</code> のように前後に空白を入れません（<code>10 mm * W</code> は「10 mm 掛ける W」です）。</p></li>
-  <li><p>裸の数は、欄の単位（長さの欄なら文書の単位の <code>mm</code>、角度の欄なら <code>deg</code>）として読みます。</p></li>
+  <li><p>裸の数は、欄の単位（長さの欄ならプロジェクトの単位の <code>mm</code>、角度の欄なら <code>deg</code>）として読みます。</p></li>
   <li><p>全角の文字（<code>×</code>・<code>÷</code>・<code>−</code>・<code>°</code>・全角の数字）は、半角に直して読みます。</p></li>
   <li><p>式の長さは 2,000 文字までです。<code>//</code>・<code>%</code>・属性の参照などは使えません。</p></li>
   <li><p>インチは <code>in</code>（<code>inch</code> も可）です。分数は <code>(1/2) * 1 in</code> のように書きます。</p></li>
@@ -247,7 +247,7 @@
     <tr><th scope="row"><code>W</code> の式を <code>H</code>、<code>H</code> の式を <code>W</code></th><td><code>循環参照: W -&gt; H -&gt; W</code></td></tr>
   </tbody>
 </table></div>
-<p>誤りは、確定の前に拒否されます。拒否された式は文書に入らず、形は変わりません。前のフィーチャから後ろのフィーチャの値を読む（履歴の前方参照）式も、拒否されます。</p>
+<p>誤りは、確定の前に拒否されます。拒否された式はプロジェクトに入らず、形は変わりません。前のフィーチャから後ろのフィーチャの値を読む（履歴の前方参照）式も、拒否されます。</p>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>条件式の例: <span class="ui">［真偽値を追加］</span>で <code>wide</code> を <code>true</code> で作り、<code>d</code> の式を <code>if_(wide, 10 mm, 8 mm)</code> にします。<code>wide</code> を <code>false</code> にすると、穴径が <code>8 mm</code> に戻ります。<code>if_(W &gt; 100 mm, 10 mm, 8 mm)</code> のように、比較の結果を条件にしてもかまいません。</p></aside>
 
 <h2 id="driven"><span class="secno">10.6</span> 従動寸法（参照パラメータ）を式で読む</h2>
@@ -265,7 +265,7 @@
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の参照パラメータ（括弧付きの寸法）と同じです。Inventor の「公称値・公差・モデル値」の列、パラメータの「キー」「エクスポート」のチェックは、mcad にはありません。</p></aside>
 
 <h2 id="naming"><span class="secno">10.7</span> 名前を付ける・変える</h2>
-<p>モデル パラメータの自動の名前（<code>d0</code>・<code>d1</code>…）は、ダブルクリックして自分の名前に変えられます。名前を付けると、式から読めます。ユーザー パラメータも同じ操作で名前を変えます。自動の名前は、ドキュメントを開いた時点で、寸法（従動寸法を含む）とフィーチャの数値の欄のすべてに付いています。</p>
+<p>モデル パラメータの自動の名前（<code>d0</code>・<code>d1</code>…）は、ダブルクリックして自分の名前に変えられます。名前を付けると、式から読めます。ユーザー パラメータも同じ操作で名前を変えます。自動の名前は、プロジェクトを開いた時点で、寸法（従動寸法を含む）とフィーチャの数値の欄のすべてに付いています。</p>
 <ol class="steps">
   <li><p>表の<span class="ui">［パラメータ名］</span>のセルをダブルクリックします。</p></li>
   <li><p>名前を入力して <kbd>Enter</kbd> を押します。例えば押し出しの距離 <code>d5</code> を <code>plate_t</code> にします。</p></li>
@@ -329,10 +329,10 @@ user,n,Integer,4,4,number of holes in the row</code></pre>
 </ul>
 
 <h2 id="iproperties"><span class="secno">10.10</span> iProperties</h2>
-<p>iProperties は、パーツの品番・説明・材料・質量などの情報を持ちます。<span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［パラメータ］</span>パネル → <span class="ui">［iProperties］</span></span>で開きます。4 つのタブがあります。入力はすぐ文書に入り、1 つずつ Undo の項目になります。</p>
+<p>iProperties は、パーツの品番・説明・材料・質量などの情報を持ちます。<span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［パラメータ］</span>パネル → <span class="ui">［iProperties］</span></span>で開きます。4 つのタブがあります。入力はすぐプロジェクトに入り、1 つずつ Undo の項目になります。</p>
 <p>パラメータの表と同じに、iProperties も開いたまま、ビューやブラウザを操作できます。2 つは同時に開けて、パラメータの表で値を変えると、iProperties の<span class="ui">［結果］</span>も読み直されます。</p>
 <h3 id="iproperties-summary">概要・プロジェクト・物理</h3>
-<figure id="fig-10_iprops_summary"><a class="zoom" href="images/10_iprops_summary.png"><img src="images/10_iprops_summary.png" alt="［概要］のタブ。［作成者］と［コメント］は、ドキュメント全体のメタデータです。保存日時は、保存したファイルの日時です。" width="640" height="160" loading="lazy"></a><figcaption><span class="figno">図 10-12</span> <span class="ui">［概要］</span>のタブ。<span class="ui">［作成者］</span>と<span class="ui">［コメント］</span>は、ドキュメント全体のメタデータです。保存日時は、保存したファイルの日時です。</figcaption></figure>
+<figure id="fig-10_iprops_summary"><a class="zoom" href="images/10_iprops_summary.png"><img src="images/10_iprops_summary.png" alt="［概要］のタブ。［作成者］と［コメント］は、プロジェクト全体のメタデータです。保存日時は、保存したファイルの日時です。" width="640" height="160" loading="lazy"></a><figcaption><span class="figno">図 10-12</span> <span class="ui">［概要］</span>のタブ。<span class="ui">［作成者］</span>と<span class="ui">［コメント］</span>は、プロジェクト全体のメタデータです。保存日時は、保存したファイルの日時です。</figcaption></figure>
 <figure id="fig-10_iprops_project"><a class="zoom" href="images/10_iprops_project.png"><img src="images/10_iprops_project.png" alt="［プロジェクト］のタブ。［部品番号］・［リビジョン番号］・［説明］・［設計者］を入力します。" width="640" height="190" loading="lazy"></a><figcaption><span class="figno">図 10-13</span> <span class="ui">［プロジェクト］</span>のタブ。<span class="ui">［部品番号］</span>・<span class="ui">［リビジョン番号］</span>・<span class="ui">［説明］</span>・<span class="ui">［設計者］</span>を入力します。</figcaption></figure>
 <figure id="fig-10_iprops_physical"><a class="zoom" href="images/10_iprops_physical.png"><img src="images/10_iprops_physical.png" alt="［物理］のタブ。材料と質量が出ます。［材料］・［物理プロパティ］のボタンで、それぞれのダイアログを開きます（第 12 章）。iProperties は開いたままです。" width="640" height="130" loading="lazy"></a><figcaption><span class="figno">図 10-14</span> <span class="ui">［物理］</span>のタブ。材料と質量が出ます。<span class="ui">［材料］</span>・<span class="ui">［物理プロパティ］</span>のボタンで、それぞれのダイアログを開きます（<a href="12_inspect.html">第 12 章</a>）。iProperties は開いたままです。</figcaption></figure>
 <h3 id="iproperties-custom">ユーザー定義のプロパティと質量へのリンク</h3>
@@ -359,7 +359,7 @@ user,n,Integer,4,4,number of holes in the row</code></pre>
   <li><p><span class="ui">［質量にリンク］</span>のボタンを押すと、<code>Mass</code> という名前の <code>mass()</code> の行が足されます（使われていれば <code>Mass2</code>…）。</p></li>
   <li><p><span class="ui">［結果］</span>は、ワーカーが質量を計算してから出ます（それまでは <span class="ui">［N/A］</span>）。形・材料・パラメータを変えると、追従して変わります。</p></li>
   <li><p><span class="ui">［種類］</span>を<span class="ui">［はい/いいえ］</span>にすると、値は <code>yes</code>・<code>no</code> です。</p></li>
-  <li><p>プロパティは文書に保存されます。構成（<a href="11_configurations.html">第 11 章</a>）ごとに値を変えることもできます。</p></li>
+  <li><p>プロパティはプロジェクトに保存されます。構成（<a href="11_configurations.html">第 11 章</a>）ごとに値を変えることもできます。</p></li>
   <li><p>削除するには、行を選んで<span class="ui">［削除］</span>を押します（値を空にしても消えます）。</p></li>
 </ul>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>形状・スケッチ・パラメータの式から、<code>mass()</code> などの結果の関数は読めません（形を決める式が、形の結果を読むと循環になるためです）。結果の関数は、iProperties の式でだけ使えます。</p></aside>

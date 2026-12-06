@@ -88,7 +88,7 @@
 <p>この章では、mcad を自分の使い方に合わせる設定を説明します。オプションの画面の見方、配色（ライト・ダーク）、表示言語、ショートカットキーの変更、マウス操作のプリセット、画面の整え方、起動のときの引数を取り上げます。</p>
 
 <h2 id="options"><span class="secno">27.1</span> オプション</h2>
-<p>アプリケーション全体の設定は、<span class="ui">［オプション］</span>のダイアログにまとまっています。設定はドキュメントではなく、この PC の mcad に保存されます。</p>
+<p>アプリケーション全体の設定は、<span class="ui">［オプション］</span>のダイアログにまとまっています。設定はプロジェクトではなく、この PC の mcad に保存されます。</p>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［オプション］</span></span>をクリックします。左の一覧からページを選ぶと、右に設定の欄が出ます。</p>
     <figure id="fig-17_options_ui"><a class="zoom" href="images/17_options_ui.png"><img src="images/17_options_ui.png" alt="［オプション］の［画面］ページ。左の一覧がページ、右が設定の欄です。" width="760" height="532" loading="lazy"></a><figcaption><span class="figno">図 27-1</span> <span class="ui">［オプション］</span>の<span class="ui">［画面］</span>ページ。左の一覧がページ、右が設定の欄です。</figcaption></figure></li>
@@ -104,7 +104,7 @@
     <tr><td><span class="ui">［配色］</span></td><td><span class="ui">［明るい］</span>か<span class="ui">［暗い］</span>（<a href="#theme">配色</a>）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［表示メッシュのメモリ（MB）］</span></td><td>ビューに出すメッシュに使うメモリの上限（512）</td><td>再起動</td></tr>
     <tr><td><span class="ui">［コマンドの表示］</span></td><td><span class="ui">［リボン］</span>（Inventor と同じタブとパネル）か<span class="ui">［ツールバー］</span>（以前の版のメニュー バーとツールバー）</td><td>再起動</td></tr>
-    <tr><td><span class="ui">［リボンの上にメニュー バーも表示］</span></td><td>オフ。メニュー バーには、ファイルとヘルプのコマンドと<span class="ui">［最近使ったドキュメント］</span>が入ります</td><td>再起動</td></tr>
+    <tr><td><span class="ui">［リボンの上にメニュー バーも表示］</span></td><td>オフ。メニュー バーには、ファイルとヘルプのコマンドと<span class="ui">［最近使ったプロジェクト］</span>が入ります</td><td>再起動</td></tr>
     <tr><td><span class="ui">［内部名を表示（開発用）］</span></td><td>オフ。入れると、選んだ面・エッジ・頂点の内部名とシグネチャが、プロパティ パネルに出ます（不具合を報告するときに使います）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［選択範囲の近くにミニ ツールバーを表示する］</span></td><td>オン。切ると、選択の近くの小さなツールバーが出なくなります</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［スケッチの入力ウィンドウをカーソルに付けて動かす］</span></td><td>オフ。オフのときは、作図・編集ツールの入力ウィンドウが、ビューの左上（ドラッグで動かした場所）に止まっていて、<span class="ui">［確定］</span>・<span class="ui">［終了］</span>などのボタンがあります（ツールによって変わります）。入れると、前の形（Inventor の動的入力のように、カーソルに付いて動き、ボタンの代わりに <kbd>Enter</kbd>・<kbd>Esc</kbd> の案内が出ます）になります（<a href="04_sketch.html#numeric">第 4 章</a>）</td><td>すぐ</td></tr>
@@ -112,9 +112,9 @@
     <tr><td><span class="ui">［アンチエイリアスのサンプル数］</span></td><td>ビューの線のなめらかさ（8。0 でなし）</td><td>再起動</td></tr>
     <tr><td><span class="ui">［ビューの切り替えの時間（ms）］</span></td><td>標準ビューなどへの切り替えのアニメーションの時間（200。0 でなし）</td><td>すぐ</td></tr>
     <tr><td><span class="ui">［背景］</span></td><td><span class="ui">［グラデーション］</span>か<span class="ui">［1 色］</span></td><td>すぐ</td></tr>
-    <tr><th scope="row"><span class="ui">［元に戻す］</span></th><td><span class="ui">［元に戻せる回数］</span></td><td>戻せる操作の数（200）</td><td>あとで開くドキュメントから</td></tr>
+    <tr><th scope="row"><span class="ui">［元に戻す］</span></th><td><span class="ui">［元に戻せる回数］</span></td><td>戻せる操作の数（200）</td><td>あとで開くプロジェクトから</td></tr>
     <tr><th scope="row" rowspan="2"><span class="ui">［自動回復］</span></th><td><span class="ui">［自動回復の間隔（秒）］</span></td><td>回復用の写しを書く間隔（120。0 で書きません）</td><td>すぐ</td></tr>
-    <tr><td><span class="ui">［ドキュメントごとに保持する回復用の写しの数］</span></td><td>古い版をいくつ残すか（3）</td><td>すぐ</td></tr>
+    <tr><td><span class="ui">［プロジェクトごとに保持する回復用の写しの数］</span></td><td>古い版をいくつ残すか（3）</td><td>すぐ</td></tr>
     <tr><th scope="row"><span class="ui">［ファイル］</span></th><td>同梱キャッシュ・外部の格納先・バックアップ・ロック・テンプレートなど</td><td><a href="13_files.html#storage">第 13 章</a>にあります</td><td>すぐ</td></tr>
     <tr><th scope="row"><span class="ui">［形状エンジン］</span></th><td><span class="ui">［ワーカーのプロセス］</span>・<span class="ui">［ワーカーごとのメモリ上限（MB）］</span>・<span class="ui">［取り込みを打ち切る時間（秒）］</span>など</td><td>形を計算するプロセスの設定です（<a href="29_troubleshooting.html#memory">第 29 章</a>）</td><td>再起動を含む</td></tr>
     <tr><th scope="row"><span class="ui">［形状キャッシュ］</span></th><td><span class="ui">［ディスクキャッシュ（GB）］</span>など</td><td>計算結果の保存の設定です（4 GB）</td><td>すぐ</td></tr>
@@ -124,7 +124,7 @@
   </tbody>
 </table></div>
 <p><span class="ui">［マウスと視点の操作］</span>のページは、<a href="#mouse">マウス操作のプリセット</a>の節にあります。</p>
-<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の「アプリケーション オプション」に当たります。mcad のオプションは、ドキュメントごとの設定（単位と精度など）を含みません。ドキュメントの設定は、保存するドキュメントの中に入ります。</p></aside>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の「アプリケーション オプション」に当たります。mcad のオプションは、プロジェクトごとの設定（単位と精度など）を含みません。プロジェクトの設定は、保存するプロジェクトの中に入ります。</p></aside>
 
 <h2 id="theme"><span class="secno">27.2</span> 配色（ライト・ダーク）</h2>
 <ol class="steps">
@@ -141,17 +141,17 @@
   <li><p>再起動しなくても、リボン・ブラウザ・ステータスバー・ツールチップが英語に替わります。</p>
     <figure id="fig-17_language_en"><a class="zoom" href="images/17_language_en.png"><img src="images/17_language_en.png" alt="英語の表示にしたウィンドウ。リボンのタブとパネルの名前・ボタン、ブラウザ、ステータスバーが英語になります。" width="1000" height="643" loading="lazy"></a><figcaption><span class="figno">図 27-3</span> 英語の表示にしたウィンドウ。リボンのタブとパネルの名前・ボタン、ブラウザ、ステータスバーが英語になります。</figcaption></figure></li>
 </ol>
-<p>ドキュメントの中の名前（フィーチャの名前など）は、書いた言語のままです。起動のときに決めるには <code>--language en</code>（日本語は <code>--language ja</code>）を付けます。</p>
+<p>プロジェクトの中の名前（フィーチャの名前など）は、書いた言語のままです。起動のときに決めるには <code>--language en</code>（日本語は <code>--language ja</code>）を付けます。</p>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>このユーザーマニュアルは日本語だけです。表示言語を英語にしても、ヘルプのメニューは日本語のマニュアルを開きます。</p></aside>
 
 <h2 id="units"><span class="secno">27.4</span> 単位と精度</h2>
-<p>長さと角度の表示の単位と小数の桁数は、ドキュメントごとに決めます。オプションではなく、ドキュメントの設定です。</p>
+<p>長さと角度の表示の単位と小数の桁数は、プロジェクトごとに決めます。オプションではなく、プロジェクトの設定です。</p>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［ツール］</span>タブ → <span class="ui">［オプション］</span>パネル → <span class="ui">［単位と精度］</span></span>をクリックします（ステータスバーの単位の表示（<code>mm, deg</code>）を押しても開きます）。</p></li>
   <li><p><span class="ui">［単位系］</span>で<span class="ui">［MMGS（ミリメートル・グラム・秒）］</span>などを選ぶか、<span class="ui">［長さ］</span>・<span class="ui">［角度］</span>・<span class="ui">［質量］</span>と、<span class="ui">［長さの小数の桁数］</span>・<span class="ui">［角度の小数の桁数］</span>を決めて、<span class="ui">［OK］</span>を押します。</p>
     <figure id="fig-17_units_dialog"><a class="zoom" href="images/17_units_dialog.png"><img src="images/17_units_dialog.png" alt="単位と精度。単位を変えても、値の表示が変わるだけで、モデルの形は変わりません。" width="303" height="266" loading="lazy"></a><figcaption><span class="figno">図 27-4</span> 単位と精度。単位を変えても、値の表示が変わるだけで、モデルの形は変わりません。</figcaption></figure></li>
 </ol>
-<p>この変更は<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます。数値の欄に単位のない数値を入れると、このドキュメントの単位として扱います（<a href="10_parameters.html">第 10 章</a>）。</p>
+<p>この変更は<kbd>Ctrl</kbd>+<kbd>Z</kbd>で戻せます。数値の欄に単位のない数値を入れると、このプロジェクトの単位として扱います（<a href="10_parameters.html">第 10 章</a>）。</p>
 
 <h2 id="shortcuts"><span class="secno">27.5</span> ショートカットキーを変える</h2>
 <p>コマンドのショートカットキーは、一覧で確かめて、自分のキーに替えられます。</p>
@@ -190,7 +190,7 @@
 <h2 id="screen"><span class="secno">27.7</span> 画面の整え方</h2>
 <ul>
   <li><p><strong>リボンかツールバーか</strong>: <span class="ui">［画面］</span>ページの<span class="ui">［コマンドの表示］</span>で選びます。<span class="ui">［ツールバー］</span>は、以前の版のメニュー バーと 2 段のツールバーです。変えたあとは、mcad を起動し直します。</p></li>
-  <li><p><strong>メニュー バー</strong>: <span class="ui">［リボンの上にメニュー バーも表示］</span>を入れると、リボンの上にメニュー バーが出ます。リボンのどのパネルにもないコマンドと、<span class="ui">［最近使ったドキュメント］</span>も、ここにあります。</p></li>
+  <li><p><strong>メニュー バー</strong>: <span class="ui">［リボンの上にメニュー バーも表示］</span>を入れると、リボンの上にメニュー バーが出ます。リボンのどのパネルにもないコマンドと、<span class="ui">［最近使ったプロジェクト］</span>も、ここにあります。</p></li>
   <li><p><strong>全画面表示</strong>: <span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［全画面表示］</span></span>（<kbd>F11</kbd>）で、ウィンドウを画面いっぱいにします。もう一度押すと戻ります。</p></li>
   <li><p><strong>ドック</strong>: 左のブラウザとプロパティのドックは、幅と高さをドラッグで変えられます。<span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［変更履歴］</span></span>・<span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［ログと通知］</span></span>のドックは、リボンの<span class="ui">［表示］</span>タブの<span class="ui">［ウィンドウ］</span>パネルで出し入れします。ウィンドウの大きさ・ドックの配置・リボンの最小化の状態は、閉じるときに保存され、次の起動で戻ります。</p></li>
   <li><p><strong>ミニ ツールバー</strong>: 出したくないときは、<span class="ui">［選択範囲の近くにミニ ツールバーを表示する］</span>を切ります。</p></li>
@@ -203,13 +203,13 @@
   <caption>主な引数</caption>
   <thead><tr><th>引数</th><th>動作</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>--open ファイル</code></th><td>ドキュメントを開いて起動します。繰り返すと複数を開きます。開けないときは、知らせに理由が出ます</td></tr>
+    <tr><th scope="row"><code>--open ファイル</code></th><td>プロジェクトを開いて起動します。繰り返すと複数を開きます。開けないときは、知らせに理由が出ます</td></tr>
     <tr><th scope="row"><code>--language ja|en</code></th><td>表示言語をこの起動だけ替えます（保存はしません）</td></tr>
     <tr><th scope="row"><code>--theme light|dark</code></th><td>配色をこの起動だけ替えます</td></tr>
     <tr><th scope="row"><code>--preset ID</code></th><td>マウス操作のプリセット（<code>inventor</code> など）を設定に保存します。ID が違うと、案内を出して終了します</td></tr>
     <tr><th scope="row"><code>--data-dir フォルダ</code></th><td>設定・ログ・キャッシュ・回復用の写しを、そのフォルダの下に置きます。試すときや、持ち歩く環境で使います</td></tr>
     <tr><th scope="row"><code>--settings ファイル</code></th><td>設定を、JSON のファイルに保存します（<code>{"ui.theme": "dark"}</code> の形）。読めない設定ファイルは別名で退避して、既定の設定で起動し、知らせます</td></tr>
-    <tr><th scope="row"><code>--recover ask|open|overwrite|discard|keep</code></th><td>前回の異常終了で残った写しの扱いを、尋ねずに決めます（<a href="13_files.html#recovery">第 13 章</a>）。<code>ask</code> は復旧のダイアログ、<code>open</code> は未保存のドキュメントとして開く、<code>overwrite</code> は元のファイルに上書き（前の版は <code>.bak</code>）、<code>discard</code> は捨てる、<code>keep</code> は次の起動まで残す</td></tr>
+    <tr><th scope="row"><code>--recover ask|open|overwrite|discard|keep</code></th><td>前回の異常終了で残った写しの扱いを、尋ねずに決めます（<a href="13_files.html#recovery">第 13 章</a>）。<code>ask</code> は復旧のダイアログ、<code>open</code> は未保存のプロジェクトとして開く、<code>overwrite</code> は元のファイルに上書き（前の版は <code>.bak</code>）、<code>discard</code> は捨てる、<code>keep</code> は次の起動まで残す</td></tr>
     <tr><th scope="row"><code>--plugin</code>・<code>--entry-point-plugins</code></th><td>外部のプラグインを読み込みます（<a href="28_automation.html#plugin">第 28 章</a>）</td></tr>
     <tr><th scope="row"><code>--no-spare</code></th><td>予備のワーカーを起動しません。メモリは減りますが、止まったあとの復帰が遅くなります</td></tr>
     <tr><th scope="row"><code>--skip-gl-check</code></th><td>起動のときの OpenGL の検査を省きます（<a href="29_troubleshooting.html#gpu">第 29 章</a>）</td></tr>
@@ -233,7 +233,7 @@
 </table></div>
 <p><code>--data-dir C:\mcad_data</code> を付けると、設定は <code>C:\mcad_data\config\</code>、ログ・キャッシュ・回復用の写しは <code>C:\mcad_data\local\</code> の下に作られます。</p>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>設定を最初の状態に戻したいときは、mcad を終了してから、<code>%APPDATA%\mcad\mcad.ini</code> を別の名前に変えます。次の起動で、既定の設定で始まります。ウィンドウの配置だけを戻すなら、<code>window.ini</code> を変えます。</p></aside>
-<aside class="note" role="note"><p class="callout-title">注意</p><p><code>--data-dir</code> のフォルダのパスが長いと、Windows のパスの長さの上限（260 文字）を超えることがあります。キャッシュ入りのドキュメントを開くときの作業フォルダ（<code>local\sessions</code> の下）は、長いパスでも扱えます。ディスクキャッシュ（<code>local\cache</code>）など、ほかのフォルダは、長いパスにまだ対応していません。短いフォルダ（<code>C:\mcad_data</code> など）を使います。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p><code>--data-dir</code> のフォルダのパスが長いと、Windows のパスの長さの上限（260 文字）を超えることがあります。キャッシュ入りのプロジェクトを開くときの作業フォルダ（<code>local\sessions</code> の下）は、長いパスでも扱えます。ディスクキャッシュ（<code>local\cache</code>）など、ほかのフォルダは、長いパスにまだ対応していません。短いフォルダ（<code>C:\mcad_data</code> など）を使います。</p></aside>
 
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="26_step_export.html"><span class="dir">前の章</span>第 26 章 他の解析プログラムに形を渡す</a><a class="next" rel="next" href="28_automation.html"><span class="dir">次の章</span>第 28 章 自動化</a></nav>

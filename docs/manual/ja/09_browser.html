@@ -159,7 +159,7 @@
 <figure id="fig-09_bar_menu"><a class="zoom" href="images/09_bar_menu.png"><img src="images/09_bar_menu.png" alt="［パーツの終端］の行の右クリックのメニュー。" width="219" height="76" loading="lazy"></a><figcaption><span class="figno">図 9-6</span> <span class="ui">［パーツの終端］</span>の行の右クリックのメニュー。</figcaption></figure>
 <ul>
   <li><p><strong>新しいフィーチャは、終端の直前に入ります。</strong>終端を途中に置いてスケッチや押し出しを作ると、履歴のその位置に挿入されます。終端は動きません。</p></li>
-  <li><p>終端の位置はドキュメントに保存されます。開き直しても同じ位置です。</p></li>
+  <li><p>終端の位置はプロジェクトに保存されます。開き直しても同じ位置です。</p></li>
   <li><p>終端の動きは 1 回が 1 つの Undo の項目です。</p></li>
   <li><p>終端は、最初のフィーチャの上（何も計算しない状態）にも置けます。</p></li>
 </ul>
@@ -287,7 +287,7 @@
 </ul>
 
 <h2 id="undo"><span class="secno">9.11</span> 元に戻す・やり直しと変更履歴</h2>
-<p><span class="ui">［元に戻す］</span>（<kbd>Ctrl</kbd>+<kbd>Z</kbd>）と<span class="ui">［やり直し］</span>（<kbd>Ctrl</kbd>+<kbd>Y</kbd>）は、クイック アクセス ツールバーの矢印のボタンでも使えます。この章のコマンドは、どれも 1 回の操作が 1 つの項目です。フィーチャの作成・編集、パラメータの変更、名前の変更、終端の移動、並べ替え、抑制などを、1 つずつ戻せます。戻せる回数は、<span class="ui">［オプション］</span>の<span class="ui">［元に戻せる回数］</span>で決めます（既定は 200 回。変えた値は、あとから開くドキュメントに効きます）。</p>
+<p><span class="ui">［元に戻す］</span>（<kbd>Ctrl</kbd>+<kbd>Z</kbd>）と<span class="ui">［やり直し］</span>（<kbd>Ctrl</kbd>+<kbd>Y</kbd>）は、クイック アクセス ツールバーの矢印のボタンでも使えます。この章のコマンドは、どれも 1 回の操作が 1 つの項目です。フィーチャの作成・編集、パラメータの変更、名前の変更、終端の移動、並べ替え、抑制などを、1 つずつ戻せます。戻せる回数は、<span class="ui">［オプション］</span>の<span class="ui">［元に戻せる回数］</span>で決めます（既定は 200 回。変えた値は、あとから開くプロジェクトに効きます）。</p>
 <p>どの操作を戻すかは、<strong>変更履歴</strong>で確かめられます。</p>
 <ol class="steps">
   <li><p>リボンの<span class="ui">［表示］</span>タブ →<span class="ui">［ウィンドウ］</span>パネル →<span class="ui">［変更履歴］</span>をクリックします。右にドックが出ます。もう一度押すと隠れます。</p></li>

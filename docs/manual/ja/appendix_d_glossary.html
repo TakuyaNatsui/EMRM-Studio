@@ -62,7 +62,7 @@
 <li class="appendix"><a href="appendix_a_commands.html"><span class="chno">付録 A</span> コマンド一覧</a></li>
 <li class="appendix"><a href="appendix_b_shortcuts.html"><span class="chno">付録 B</span> ショートカット一覧</a></li>
 <li class="appendix"><a href="appendix_c_feature_params.html"><span class="chno">付録 C</span> フィーチャのパラメータ一覧</a></li>
-<li class="current appendix"><a href="appendix_d_glossary.html" aria-current="page"><span class="chno">付録 D</span> 用語の対応表</a><ol class="toc-sections"><li><a href="appendix_d_glossary.html#screen"><span class="secno">D.1</span> 画面の部分</a></li><li><a href="appendix_d_glossary.html#file"><span class="secno">D.2</span> ファイルとドキュメント</a></li><li><a href="appendix_d_glossary.html#sketch"><span class="secno">D.3</span> スケッチ</a></li><li><a href="appendix_d_glossary.html#features"><span class="secno">D.4</span> フィーチャ</a></li><li><a href="appendix_d_glossary.html#manage"><span class="secno">D.5</span> 管理・検査・ブラウザ</a></li><li><a href="appendix_d_glossary.html#view"><span class="secno">D.6</span> 表示と視点</a></li><li><a href="appendix_d_glossary.html#mcad"><span class="secno">D.7</span> mcad に独自の言い方</a></li></ol></li>
+<li class="current appendix"><a href="appendix_d_glossary.html" aria-current="page"><span class="chno">付録 D</span> 用語の対応表</a><ol class="toc-sections"><li><a href="appendix_d_glossary.html#screen"><span class="secno">D.1</span> 画面の部分</a></li><li><a href="appendix_d_glossary.html#file"><span class="secno">D.2</span> ファイルとプロジェクト</a></li><li><a href="appendix_d_glossary.html#sketch"><span class="secno">D.3</span> スケッチ</a></li><li><a href="appendix_d_glossary.html#features"><span class="secno">D.4</span> フィーチャ</a></li><li><a href="appendix_d_glossary.html#manage"><span class="secno">D.5</span> 管理・検査・ブラウザ</a></li><li><a href="appendix_d_glossary.html#view"><span class="secno">D.6</span> 表示と視点</a></li><li><a href="appendix_d_glossary.html#mcad"><span class="secno">D.7</span> mcad に独自の言い方</a></li></ol></li>
 </ol>
 </details>
 </nav>
@@ -74,7 +74,7 @@
 <p class="pagetoc-title">この章の内容</p>
 <ol>
 <li><a href="#screen"><span class="secno">D.1</span> 画面の部分</a></li>
-<li><a href="#file"><span class="secno">D.2</span> ファイルとドキュメント</a></li>
+<li><a href="#file"><span class="secno">D.2</span> ファイルとプロジェクト</a></li>
 <li><a href="#sketch"><span class="secno">D.3</span> スケッチ</a></li>
 <li><a href="#features"><span class="secno">D.4</span> フィーチャ</a></li>
 <li><a href="#manage"><span class="secno">D.5</span> 管理・検査・ブラウザ</a></li>
@@ -104,12 +104,12 @@
     <tr><th scope="row">ミニ ツールバー</th><td>Mini-toolbar</td><td>コンテキスト ツールバー</td><td>選択の近くに浮かぶ小さなツールバーです</td></tr>
   </tbody>
 </table></div>
-<h2 id="file"><span class="secno">D.2</span> ファイルとドキュメント</h2>
+<h2 id="file"><span class="secno">D.2</span> ファイルとプロジェクト</h2>
 <p>ファイルの操作と、アプリケーションの設定の名前です。</p>
 <div class="table-wrap"><table>
   <thead><tr><th>mcad（Inventor 日本語版）</th><th>Inventor（英語版）</th><th>SOLIDWORKS（日本語版）</th><th>備考</th></tr></thead>
   <tbody>
-    <tr><th scope="row">ドキュメント</th><td>Document</td><td>ドキュメント</td><td>mcad のドキュメントは 1 つの .mcad ファイルです</td></tr>
+    <tr><th scope="row">プロジェクト</th><td>Document</td><td>ドキュメント</td><td>EMRM-Studio のプロジェクトは 1 つの .emrm ファイル（プロジェクトファイル）です。形状・スタディ・結果の要約が入ります（解析の結果とメッシュは隣の <code>&lt;プロジェクト名&gt;.emrm.data</code> フォルダ）</td></tr>
     <tr><th scope="row"><span class="ui">［新規］</span></th><td>New</td><td>新規</td><td></td></tr>
     <tr><th scope="row"><span class="ui">［開く］</span></th><td>Open</td><td>開く</td><td></td></tr>
     <tr><th scope="row"><span class="ui">［保存］</span></th><td>Save</td><td>保存</td><td></td></tr>
@@ -118,11 +118,11 @@
     <tr><th scope="row"><span class="ui">［インポート］</span></th><td>Import</td><td>開く（ファイルの種類で STEP などを選ぶ）</td><td></td></tr>
     <tr><th scope="row"><span class="ui">［エクスポート］</span></th><td>Export</td><td>名前を付けて保存（ファイルの種類で STEP などを選ぶ）</td><td></td></tr>
     <tr><th scope="row"><span class="ui">［テンプレート］</span></th><td>Template</td><td>テンプレート</td><td></td></tr>
-    <tr><th scope="row"><span class="ui">［最近使ったドキュメント］</span></th><td>Recent Documents</td><td>最近使ったドキュメント</td><td><span class="ui">［ファイル］</span>のメニューにあります（10 件まで。<a href="01_screen.html#qat-recent">第 1 章</a>）</td></tr>
+    <tr><th scope="row"><span class="ui">［最近使ったプロジェクト］</span></th><td>Recent Documents</td><td>最近使ったドキュメント</td><td><span class="ui">［ファイル］</span>のメニューにあります（10 件まで。<a href="01_screen.html#qat-recent">第 1 章</a>）</td></tr>
     <tr><th scope="row"><span class="ui">［元に戻す］</span></th><td>Undo</td><td>元に戻す</td><td></td></tr>
     <tr><th scope="row"><span class="ui">［やり直し］</span></th><td>Redo</td><td>やり直し</td><td></td></tr>
     <tr><th scope="row"><span class="ui">［オプション］</span></th><td>Application Options</td><td>オプション（システム オプション）</td><td>アプリケーション全体の設定です</td></tr>
-    <tr><th scope="row"><span class="ui">［単位と精度］</span></th><td>Document Settings（Units）</td><td>ドキュメント プロパティ（単位）</td><td>mcad ではドキュメントごとの設定です</td></tr>
+    <tr><th scope="row"><span class="ui">［単位と精度］</span></th><td>Document Settings（Units）</td><td>ドキュメント プロパティ（単位）</td><td>プロジェクトごとの設定です</td></tr>
     <tr><th scope="row"><span class="ui">［キーボード ショートカット］</span></th><td>Customize（Keyboard）</td><td>カスタマイズ（キーボード）</td><td></td></tr>
     <tr><th scope="row"><span class="ui">［マクロを記録］</span></th><td>—（記録の機能はありません）</td><td>マクロ（記録）</td><td>mcad は JSON のファイルに記録します</td></tr>
     <tr><th scope="row"><span class="ui">［Python コンソール］</span></th><td>VBA Editor（Alt+F11）</td><td>—</td><td>mcad のスクリプトは Python です</td></tr>
@@ -232,8 +232,8 @@
   <tbody>
     <tr><th scope="row">名前付き STEP</th><td>—</td><td>—</td><td>ボディの名前を部品名（領域名）にした STEP です（<a href="26_step_export.html">第 26 章</a>）</td></tr>
     <tr><th scope="row">ボディ名</th><td>Solid body name</td><td>ボディ名</td><td>ブラウザで <kbd>F2</kbd> を押して付けます</td></tr>
-    <tr><th scope="row">同梱キャッシュ</th><td>—</td><td>—</td><td>計算結果を .mcad に保存する仕組みです（<a href="13_files.html#storage">第 13 章</a>）</td></tr>
-    <tr><th scope="row"><span class="ui">［プロジェクト］</span></th><td>Project（.ipj）</td><td>—</td><td>mcad にはありません。ドキュメントは単独のファイルです</td></tr>
+    <tr><th scope="row">同梱キャッシュ</th><td>—</td><td>—</td><td>計算結果をプロジェクトファイル（.emrm）に保存する仕組みです（<a href="13_files.html#storage">第 13 章</a>）</td></tr>
+    <tr><th scope="row">—</th><td>Project（.ipj）</td><td>—</td><td>Inventor のプロジェクト ファイル（.ipj。検索パスの設定）に当たるものはありません。EMRM-Studio の「プロジェクト」は .emrm のファイルのことです</td></tr>
   </tbody>
 </table></div>
 <p>コマンドごとの場所とキーは<a href="appendix_a_commands.html">付録 A</a>、ショートカットは<a href="appendix_b_shortcuts.html">付録 B</a>にあります。</p>

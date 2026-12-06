@@ -140,7 +140,7 @@
     <tr><th scope="row">名前のないボディが複数あるパーツ</th><td><code>パーツ名_番号</code>（<span class="ui doc">［Part1_1］</span>・<span class="ui doc">［Part1_2］</span>…）。番号はボディの作成順で、名前を付けたボディも数えます</td></tr>
   </tbody>
 </table></div>
-<p>番号は、名前を付けたボディにも振られるので、名前のないボディだけが飛び飛びの番号になります（<span class="ui doc">［Vacuum］</span>・<span class="ui doc">［Part1_2］</span>・<span class="ui doc">［Part1_3］</span> のように）。名前のないボディの番号は、一度エクスポートすると、ドキュメントに覚えられます。以後は、ボディを抑制・削除しても、残りのボディの番号は変わりません。エクスポートの前は、ボディが増減すると番号が振り直されます。領域名にしたいボディには、すべて名前を付けます。</p>
+<p>番号は、名前を付けたボディにも振られるので、名前のないボディだけが飛び飛びの番号になります（<span class="ui doc">［Vacuum］</span>・<span class="ui doc">［Part1_2］</span>・<span class="ui doc">［Part1_3］</span> のように）。名前のないボディの番号は、一度エクスポートすると、プロジェクトに覚えられます。以後は、ボディを抑制・削除しても、残りのボディの番号は変わりません。エクスポートの前は、ボディが増減すると番号が振り直されます。領域名にしたいボディには、すべて名前を付けます。</p>
 <p>受け取る側（Cav3D Studio）は、領域名を<strong>英数字と <code>_</code>・<code>.</code>・<code>-</code> だけ、64 文字まで</strong>にそろえます。日本語・空白・<code>/</code> などを含む名前は、受け取る側で別の名前に変わります。エクスポートのダイアログが警告するので、英数字の名前にします。</p>
 
 <h2 id="export"><span class="secno">26.4</span> 名前付き STEP を書き出す</h2>
@@ -183,12 +183,12 @@
   <li><p><span class="ui">［エクスポート］</span>を押します。構成ごとのファイルと、書いた内容の記録（<code>export_manifest.json</code>）が、同じフォルダに書かれます。</p></li>
 </ol>
 <h3 id="config-cli">コマンドラインで書き出す</h3>
-<p>mcad を起動せずに、<code>python -m mcad convert</code> で、ドキュメントを変えずに書き出せます。パラメータを一時的に変える <code>--set</code>、構成を選ぶ <code>--config</code>・<code>--all-configs</code> があります（コマンドラインの全体は<a href="28_automation.html#cli">第 28 章</a>）。</p>
+<p>mcad を起動せずに、<code>python -m mcad convert</code> で、プロジェクトを変えずに書き出せます。パラメータを一時的に変える <code>--set</code>、構成を選ぶ <code>--config</code>・<code>--all-configs</code> があります（コマンドラインの全体は<a href="28_automation.html#cli">第 28 章</a>）。</p>
 <pre><code>python -m mcad convert plate.mcad out\plate.step --set W=150mm
 python -m mcad convert plate.mcad out\plate.step --config Long
 python -m mcad convert plate.mcad out\plate.step --all-configs</code></pre>
 <ul>
-  <li><p><code>--set 名前=値</code> は、パラメータの式をこの書き出しのあいだだけ上書きします（繰り返せます）。構成が同じパラメータを決めていても、<code>--set</code> の値が勝ちます。ドキュメントのファイルは変わりません。</p></li>
+  <li><p><code>--set 名前=値</code> は、パラメータの式をこの書き出しのあいだだけ上書きします（繰り返せます）。構成が同じパラメータを決めていても、<code>--set</code> の値が勝ちます。プロジェクトのファイルは変わりません。</p></li>
   <li><p>構成が 2 つ以上のとき、ファイル名は <code>出力名_構成名.step</code> になります。<code>--name-template</code> で変えられます。1 つだけなら、出力名のままです。</p></li>
   <li><p>2 つ以上のファイルを書くときは、<code>export_manifest.json</code> も書きます。書いた各ファイルの構成・上書きしたパラメータ・体積・チェックサムが入ります。<code>--no-manifest</code> で書きません。</p></li>
   <li><p>出力先のフォルダは、先に作っておきます。</p></li>
@@ -199,7 +199,7 @@ plate_configs.mcad -&gt; out\plate_Long.step (step) [Long]
   part Part1: body f26#0, 1 solid(s), volume 122471 mm^3
 manifest: out\export_manifest.json
 result: OK</code></pre>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>コマンドラインの出力の文は英語です。終了コードは、0 が成功、1 が「書いたが、失敗したフィーチャか見つからない参照がある」、2 が「ドキュメントを読めない・引数の誤り・書けない」です。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>コマンドラインの出力の文は英語です。終了コードは、0 が成功、1 が「書いたが、失敗したフィーチャか見つからない参照がある」、2 が「プロジェクトを読めない・引数の誤り・書けない」です。</p></aside>
 
 <h2 id="symmetry"><span class="secno">26.7</span> 対称モデルを作る</h2>
 <p>形が対称なら、対称面で半分（や 1/4）に切ったモデルを解析すると、計算が軽くなります。mcad では、普通の<span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［分割］</span></span>で、対称面の片側を切り捨てます。</p>

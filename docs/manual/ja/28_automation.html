@@ -99,9 +99,9 @@
   <caption>コンソールの名前</caption>
   <thead><tr><th>名前</th><th>内容</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><code>app</code></th><td>アプリケーション全体。ドキュメントを作る・開く・まとめて 1 つの Undo にする、など</td></tr>
-    <tr><th scope="row"><code>doc</code></th><td>今のドキュメント。タブを替えると、そのドキュメントに替わります</td></tr>
-    <tr><th scope="row"><code>part</code></th><td>今のドキュメントの最初のパーツ（<code>Part1</code>）</td></tr>
+    <tr><th scope="row"><code>app</code></th><td>アプリケーション全体。プロジェクトを作る・開く・まとめて 1 つの Undo にする、など</td></tr>
+    <tr><th scope="row"><code>doc</code></th><td>今のプロジェクト。タブを替えると、そのプロジェクトに替わります</td></tr>
+    <tr><th scope="row"><code>part</code></th><td>今のプロジェクトの最初のパーツ（<code>Part1</code>）</td></tr>
     <tr><th scope="row"><code>sel</code></th><td>今の選択</td></tr>
     <tr><th scope="row"><code>mcad</code>・<code>Datum</code>・<code>N_</code></th><td>mcad のモジュール、原点の平面などの参照（<code>Datum("origin.XY")</code>）、翻訳の印</td></tr>
   </tbody>
@@ -131,7 +131,7 @@ print(sum(b.volume for b in part.bodies))</code></pre>
   <figure id="fig-18_console_browser"><a class="zoom" href="images/18_console_browser.png"><img src="images/18_console_browser.png" alt="ブラウザ。スクリプトで作ったスケッチ・押し出し・穴・矩形状パターンが、画面で作ったときと同じように並びます。" width="360" height="242" loading="lazy"></a><figcaption><span class="figno">図 28-3</span> ブラウザ。スクリプトで作ったスケッチ・押し出し・穴・矩形状パターンが、画面で作ったときと同じように並びます。</figcaption></figure>
 </div>
 <ul>
-  <li><p>長さと角度は、単位付きの文字（<code>"10 mm"</code>・<code>"45 deg"</code>）か、数値（ドキュメントの単位）で渡します。</p></li>
+  <li><p>長さと角度は、単位付きの文字（<code>"10 mm"</code>・<code>"45 deg"</code>）か、数値（プロジェクトの単位）で渡します。</p></li>
   <li><p><code>part.recompute(wait=True)</code> は、計算が終わるまで待ちます。待っている間も、画面は固まりません。</p></li>
   <li><p>式の値（<code>'c16'</code> のような ID）が表示されるのは、Python の対話モードの規則です。<code>_ =</code> で受けると表示されません。</p></li>
   <li><p>エラーは赤い文字で出ます。エラーでも、mcad は終了せず、次の入力ができます。<code>sys.exit()</code> を実行しても、アプリケーションは閉じません（「コンソールからアプリケーションを閉じることはできません」と出ます）。</p></li>
@@ -162,7 +162,7 @@ print(sum(b.volume for b in part.bodies))</code></pre>
 <ul>
   <li><p>グループの中で例外が起きると、グループの始めの状態に戻ります（途中までの変更は残りません）。</p></li>
   <li><p>グループの中から、<code>app.undo()</code>・<code>app.redo()</code> は呼べません。グループを出てから使います。画面の<span class="ui">［元に戻す］</span>（<kbd>Ctrl</kbd>+<kbd>Z</kbd>）・<span class="ui">［やり直し］</span>（<kbd>Ctrl</kbd>+<kbd>Y</kbd>）は、グループの外で、普通に使えます。</p></li>
-  <li><p>グループを実行している間は、画面の操作でドキュメントを変えるコマンドは無効になります（ステータスバーに「スクリプトの実行中: ドキュメントを変えるコマンドは無効です」と出ます）。終わると、また編集できます。</p></li>
+  <li><p>グループを実行している間は、画面の操作でプロジェクトを変えるコマンドは無効になります（ステータスバーに「スクリプトの実行中: プロジェクトを変えるコマンドは無効です」と出ます）。終わると、また編集できます。</p></li>
 </ul>
 
 <h2 id="script-api"><span class="secno">28.3</span> スクリプトの API</h2>
@@ -200,7 +200,7 @@ print(sum(b.volume for b in part.bodies))</code></pre>
     <tr><td><code>primitive_box</code>・<code>primitive_cylinder</code>・<code>primitive_sphere</code></td><td><span class="ui">［直方体］</span>・<span class="ui">［円柱］</span>・<span class="ui">［球］</span></td><td><code>primitive_torus</code>・<code>primitive_cone</code>・<code>primitive_wedge</code></td><td><span class="ui">［トーラス］</span>・<span class="ui">［円錐］</span>・<span class="ui">［くさび］</span></td></tr>
   </tbody>
 </table></div>
-<p>ドキュメントを変える操作（寸法の名前・パラメータ・構成・ボディ名・外観・表示など）は、<code>doc</code> の関数にもなっています。名前は、操作の ID の <code>.</code> を <code>_</code> にしたものです（<code>doc.body_rename(element=part, body="…", name="Vacuum")</code>・<code>doc.config_add(element=part, name="Short")</code>）。ほかの操作は <code>doc.run("操作の ID", 引数…)</code> で呼べます。</p>
+<p>プロジェクトを変える操作（寸法の名前・パラメータ・構成・ボディ名・外観・表示など）は、<code>doc</code> の関数にもなっています。名前は、操作の ID の <code>.</code> を <code>_</code> にしたものです（<code>doc.body_rename(element=part, body="…", name="Vacuum")</code>・<code>doc.config_add(element=part, name="Short")</code>）。ほかの操作は <code>doc.run("操作の ID", 引数…)</code> で呼べます。</p>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>引数の名前（<code>depth1</code>・<code>end</code> など）と選択肢の値は、<code>help</code> の出力で確かめます。値を間違えると、どの欄が間違いかが誤りの文で分かります。</p></aside>
 
 <h2 id="macro"><span class="secno">28.4</span> マクロの記録</h2>
@@ -222,20 +222,20 @@ print(sum(b.volume for b in part.bodies))</code></pre>
     "args": {"element": "E1", "type_id": "part.extrude", …}}
  ]}</code></pre>
 <ul>
-  <li><p>記録するのは、<strong>記録を始めたドキュメント</strong>への、確定した操作です。マウスの途中の動きではなく、ツールで確定した結果（スケッチの図形・押し出しの値など）です。</p></li>
-  <li><p>ファイルの保存・開く・エクスポート・終了のような、ドキュメントの外に作用する操作は、記録されません。</p></li>
-  <li><p>操作で作られたもの（スケッチ・フィーチャ）は、<code>$f1</code> のような記号で書かれ、再生のときに新しく作られたものに置き換わります。記録の前からあったものを使った操作は、同じドキュメントだけで再生できます。</p></li>
+  <li><p>記録するのは、<strong>記録を始めたプロジェクト</strong>への、確定した操作です。マウスの途中の動きではなく、ツールで確定した結果（スケッチの図形・押し出しの値など）です。</p></li>
+  <li><p>ファイルの保存・開く・エクスポート・終了のような、プロジェクトの外に作用する操作は、記録されません。</p></li>
+  <li><p>操作で作られたもの（スケッチ・フィーチャ）は、<code>$f1</code> のような記号で書かれ、再生のときに新しく作られたものに置き換わります。記録の前からあったものを使った操作は、同じプロジェクトだけで再生できます。</p></li>
 </ul>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>マクロを再生するコマンド（画面）は、今の mcad にはありません。今後の予定です。再生するときは、ドキュメントの外へ書く操作（ファイルの保存・エクスポートなど）を含むマクロは、実行する前に確認する仕組みになっています。同じ作業を繰り返すときは、今は、記録したファイルの手順を見ながら、スクリプトに書き直します。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>マクロを再生するコマンド（画面）は、今の mcad にはありません。今後の予定です。再生するときは、プロジェクトの外へ書く操作（ファイルの保存・エクスポートなど）を含むマクロは、実行する前に確認する仕組みになっています。同じ作業を繰り返すときは、今は、記録したファイルの手順を見ながら、スクリプトに書き直します。</p></aside>
 
 <h2 id="cli"><span class="secno">28.5</span> コマンドライン</h2>
-<p>画面を出さずに、ドキュメントの再計算の確認と、書き出しを行えます。バッチ処理や、大量のファイルの変換に使います。配布版では、<code>python -m mcad</code> を <code>mcad.exe</code> に読み替えます。</p>
+<p>画面を出さずに、プロジェクトの再計算の確認と、書き出しを行えます。バッチ処理や、大量のファイルの変換に使います。配布版では、<code>python -m mcad</code> を <code>mcad.exe</code> に読み替えます。</p>
 <div class="table-wrap"><table>
   <caption>コマンド</caption>
   <thead><tr><th>コマンド</th><th>動作</th></tr></thead>
   <tbody>
     <tr><th scope="row"><code>python -m mcad</code></th><td>画面のアプリを起動します。<code>--open</code> などの引数は<a href="27_customize.html#startup">第 27 章</a>にあります</td></tr>
-    <tr><th scope="row"><code>python -m mcad check ファイル.mcad</code></th><td>ドキュメントを再計算して、フィーチャの状態を一覧にします</td></tr>
+    <tr><th scope="row"><code>python -m mcad check ファイル.mcad</code></th><td>プロジェクトを再計算して、フィーチャの状態を一覧にします</td></tr>
     <tr><th scope="row"><code>python -m mcad convert ファイル.mcad 出力</code></th><td>再計算して、STEP・STL などに書き出します</td></tr>
     <tr><th scope="row"><code>run</code>・<code>bench</code></th><td>まだ使えません（スクリプトのファイルを実行する <code>run</code> は今後です）</td></tr>
   </tbody>
@@ -280,7 +280,7 @@ python -m mcad convert plate_configs.mcad out\plate.step --all-configs</code></p
     <tr><th scope="row"><code>--bodies キー,キー</code></th><td>書き出すボディ（<code>check</code> の <code>body</code> の行のキー）。省くと全部</td></tr>
     <tr><th scope="row"><code>--resolution high|medium|low|custom</code></th><td>メッシュ形式（STL・3MF・OBJ・PLY）の解像度。<code>custom</code> のときは <code>--surface-deviation 0.05mm</code>・<code>--normal-deviation 10deg</code></td></tr>
     <tr><th scope="row"><code>--ascii</code></th><td>STL・PLY を ASCII で書きます（既定はバイナリ）</td></tr>
-    <tr><th scope="row"><code>--set 名前=値</code></th><td>この書き出しのあいだだけ、パラメータの式を上書きします（繰り返せます）。ドキュメントは変わりません</td></tr>
+    <tr><th scope="row"><code>--set 名前=値</code></th><td>この書き出しのあいだだけ、パラメータの式を上書きします（繰り返せます）。プロジェクトは変わりません</td></tr>
     <tr><th scope="row"><code>--config 名前</code>・<code>--all-configs</code></th><td>書き出す構成を選びます（<a href="26_step_export.html#config">第 26 章</a>）。<code>--name-template</code>・<code>--manifest</code>・<code>--no-manifest</code> でファイル名と記録を決めます</td></tr>
     <tr><th scope="row"><code>--json</code></th><td>結果を JSON で出します（書いた部品名・体積・名前の警告を含む）</td></tr>
   </tbody>
@@ -292,14 +292,14 @@ python -m mcad convert plate_configs.mcad out\plate.step --all-configs</code></p
   <tbody>
     <tr><th scope="row">0</th><td>成功（<code>check</code> は全フィーチャが成功。<code>convert</code> は書き出した）</td></tr>
     <tr><th scope="row">1</th><td>失敗したフィーチャがある（<code>convert</code> は、書いたが、失敗したフィーチャか見つからない参照があり、書いた形はその前の状態）</td></tr>
-    <tr><th scope="row">2</th><td>ドキュメントを読めない・引数の誤り・書けない（出力先のフォルダがない、形式が分からない、など）</td></tr>
+    <tr><th scope="row">2</th><td>プロジェクトを読めない・引数の誤り・書けない（出力先のフォルダがない、形式が分からない、など）</td></tr>
     <tr><th scope="row">3</th><td>形状エンジンが結果を返さなかった（時間切れ・繰り返す異常終了）</td></tr>
     <tr><th scope="row">4</th><td>想定外の誤り（mcad の不具合。トレースバックはログに残ります）</td></tr>
   </tbody>
 </table></div>
 <ul>
   <li><p>コマンドラインの出力の文は英語です。日本語の部品名・フィーチャ名は、そのまま出ます。</p></li>
-  <li><p>ヘッドレスのコマンドは、ドキュメントを書き換えず、ロックもかけません。画面の mcad で開いている最中のファイルにも使えます（保存前の変更は含みません）。</p></li>
+  <li><p>ヘッドレスのコマンドは、プロジェクトを書き換えず、ロックもかけません。画面の mcad で開いている最中のファイルにも使えます（保存前の変更は含みません）。</p></li>
 </ul>
 
 <h2 id="plugin"><span class="secno">28.6</span> プラグインを読み込む</h2>
@@ -321,7 +321,7 @@ PLUGIN_INFO = PluginInfo("my.plugin", "1.0", api_version="&gt;=1.0,&lt;2.0")
 
 def register(ctx):
     pass     # ctx に、フィーチャの型・コマンドなどを登録する</code></pre>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>プラグインは、mcad と同じ権限で動く Python のコードです。信頼できるものだけを読み込みます。プラグインのフィーチャを使ったドキュメントを、プラグインなしで開くと、そのフィーチャは「型が使えないので、変えずに残します」と知らせて、編集できない状態で残ります（プラグインを入れれば、また使えます）。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>プラグインは、mcad と同じ権限で動く Python のコードです。信頼できるものだけを読み込みます。プラグインのフィーチャを使ったプロジェクトを、プラグインなしで開くと、そのフィーチャは「型が使えないので、変えずに残します」と知らせて、編集できない状態で残ります（プラグインを入れれば、また使えます）。</p></aside>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>補完用の型情報（<code>.pyi</code>）は、開発版の <code>typings\mcad</code> にあります。エディタに読み込むと、<code>part.extrude(…)</code> などの引数が補完されます。</p></aside>
 
 </article>

@@ -174,7 +174,8 @@
   <li><p>ボディごとの大きさは、材料の<span class="ui">［メッシュの大きさ（0 = 全体の値）］</span>で決めます（例: 銅 3 mm、鉄 12 mm）。</p></li>
   <li><p><span class="path">リボンの<span class="ui">［メッシュ］</span>タブ → <span class="ui">［生成］</span>パネル → <span class="ui">［メッシュ生成］</span></span>で、メッシュだけを作って表示します（解かない）。解析や電流分布のプレビューのときも作ります。形状とメッシュの設定が変わらなければ前のメッシュを使い回すので、メッシュを確かめてから解析しても、二度は作りません。</p></li>
   <li><p><span class="ui">［メッシュ］</span>タブでは、最新のメッシュのボディの表面を、材料の色と要素の辺で表示します（自動の空気は描きません）。節点と四面体の数は、終わったときの知らせとジョブのログに出ます。<span class="ui">［メッシュを表示］</span>で表示を切り替えます。</p></li>
-  <li><p>メッシュに効く設定（形状、材料の割り当て、メッシュの大きさ、解析領域、対称面など）を変えると、そのメッシュは古いので表示を消します。文書のパラメータの値だけを変えたときは、古いと分からないので作り直してください。</p></li>
+  <li><p>断面表示（<span class="ui">［1/2 断面図］</span>など。<a href="02_view.html#section">第 2 章</a>）にすると、断面の残す側に節点のある要素だけを描きます。断面の所は平面で切らず、要素の面のまま見えるので、断面に接する要素の大きさ・形を確かめられます。自動の空気は、断面をまたぐ要素の辺だけを細い線（ワイヤーフレーム）で描きます（空気の材料を割り当てたボディは、ほかのボディと同じく要素の面で描きます）。以前の版で作ったメッシュは断面で描けないので、<span class="path">リボンの<span class="ui">［メッシュ］</span>タブ → <span class="ui">［生成］</span>パネル → <span class="ui">［メッシュ生成］</span></span>で作り直します。</p></li>
+  <li><p>メッシュに効く設定（形状、材料の割り当て、メッシュの大きさ、解析領域、対称面など）を変えると、そのメッシュは古いので表示を消します。プロジェクトのパラメータの値だけを変えたときは、古いと分からないので作り直してください。</p></li>
 </ul>
 <figure id="fig-16_em_mesh_view"><a class="zoom" href="images/16_em_mesh_view.png"><img src="images/16_em_mesh_view.png" alt="メッシュの表示（双極電磁石の 1/8 モデル。ヨーク・コイル・ギャップの空気のボディ）。" width="700" height="710" loading="lazy"></a><figcaption><span class="figno">図 16-3</span> メッシュの表示（双極電磁石の 1/8 モデル。ヨーク・コイル・ギャップの空気のボディ）。</figcaption></figure>
 <aside class="tip" role="note"><p class="callout-title">ヒント</p><p>場が変わる所（コイル・鉄の角・ギャップ・空洞の鼻）を細かくし、遠くは粗くします。見たい所の空気・真空が粗いときは、そこに別のボディを置き、小さいメッシュの材料を割り当てます。結果がメッシュでどれだけ変わるかを、大きさを変えて確かめると安心です。</p></aside>
@@ -190,8 +191,8 @@
 <p>解析は別のプロセスで動くので、その間もウィンドウを操作できます。<span class="path">リボンの<span class="ui">［解析］</span>タブ → <span class="ui">［実行］</span>パネル → <span class="ui">［停止］</span></span>で、区切りのよい所で止めます。解析が失敗したときは、ジョブのログに理由が出ます（<a href="25_em_troubleshooting.html">第 25 章</a>）。</p>
 
 <h2 id="storage"><span class="secno">16.7</span> 結果の保存場所</h2>
-<p>解析の結果は、文書のデータのフォルダ <code>&lt;文書名&gt;.emrm.data\runs\&lt;スタディ&gt;\</code> に、解析ごとのフォルダ（<code>0001-magnetostatic</code> など）として残ります。中には、解析の入力（<code>job.json</code>）・メッシュ・結果（<code>result.h5</code>）・ログ（<code>log.txt</code>）があります。文書を閉じて開き直しても、前の結果を見られます（<a href="17_em_results.html#past">第 17 章</a>）。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>保存していない文書の結果は、一時フォルダに置かれます。一時フォルダは消えることがあるので、残したい結果は、文書を保存してから解析してください。</p></aside>
+<p>解析の結果は、プロジェクトのデータのフォルダ <code>&lt;プロジェクト名&gt;.emrm.data\runs\&lt;スタディ&gt;\</code> に、解析ごとのフォルダ（<code>0001-magnetostatic</code> など）として残ります。中には、解析の入力（<code>job.json</code>）・メッシュ・結果（<code>result.h5</code>）・ログ（<code>log.txt</code>）があります。プロジェクトを閉じて開き直しても、前の結果を見られます（<a href="17_em_results.html#past">第 17 章</a>）。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>保存していないプロジェクトの結果は、一時フォルダに置かれます。一時フォルダは消えることがあるので、残したい結果は、プロジェクトを保存してから解析してください。</p></aside>
 
 </article>
 <nav class="pager" aria-label="前後の章"><a class="prev" rel="prev" href="15_em_first.html"><span class="dir">前の章</span>第 15 章 はじめての電磁場解析（ソレノイド）</a><a class="next" rel="next" href="17_em_results.html"><span class="dir">次の章</span>第 17 章 結果の見方</a></nav>

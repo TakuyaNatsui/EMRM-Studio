@@ -669,7 +669,7 @@
   <li><p><kbd>Esc</kbd> でツールを終えます。</p></li>
 </ol>
 <p>断面の線から離れた所をクリックすると、今までどおり面・エッジ・頂点が投影されます（残った側のエッジなど）。<span class="ui">［切断エッジを投影］</span>が断面の線を全部入れるのに対し、こちらは必要な線だけを選べます。コイルのような曲面のボディの断面（自由曲線になる線）も選べます。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>スライス表示は表示だけの切替です。ドキュメントには保存されず、未保存の印も、<span class="ui">［元に戻す］</span>の項目も増えません。スケッチを終える・変更を破棄すると切れ、次にスケッチを編集するときは切れた状態で始まります。<a href="02_view.html#section">断面図</a>を表示していたときは、スケッチの間はスライス表示に替わり、切ると元の断面図に戻ります。カメラをスケッチの平面の裏に回しても、取り去るのは法線の側です。面に置いたスケッチでは、面そのものは切らず、面の外周が断面の線の候補になります。断面の線の候補は、スケッチより前のフィーチャまでの形から作ります。スケッチより後のフィーチャ（そのスケッチを使ったリブや、後で付けたフィレットなど）は塗りつぶしには出ますが、候補にはなりません。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>スライス表示は表示だけの切替です。プロジェクトには保存されず、未保存の印も、<span class="ui">［元に戻す］</span>の項目も増えません。スケッチを終える・変更を破棄すると切れ、次にスケッチを編集するときは切れた状態で始まります。<a href="02_view.html#section">断面図</a>を表示していたときは、スケッチの間はスライス表示に替わり、切ると元の断面図に戻ります。カメラをスケッチの平面の裏に回しても、取り去るのは法線の側です。面に置いたスケッチでは、面そのものは切らず、面の外周が断面の線の候補になります。断面の線の候補は、スケッチより前のフィーチャまでの形から作ります。スケッチより後のフィーチャ（そのスケッチを使ったリブや、後で付けたフィレットなど）は塗りつぶしには出ますが、候補にはなりません。</p></aside>
 <aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor の<span class="ui">［スライス表示］</span>（F7）と同じです。</p></aside>
 
 <h3 id="project-lost">投影元がなくなったとき</h3>
@@ -697,17 +697,17 @@
 <aside class="note" role="note"><p class="callout-title">注意</p><p>そのスケッチより後ろにできた面や平面は選べません（循環になるため）。</p></aside>
 
 <h2 id="copy"><span class="secno">4.10</span> コピーと貼り付け</h2>
-<p>スケッチの要素を、別のスケッチ・別のドキュメントにコピーできます。</p>
+<p>スケッチの要素を、別のスケッチ・別のプロジェクトにコピーできます。</p>
 <ol class="steps">
   <li><p>コピーする要素を選びます（窓選択が便利です）。</p>
     <figure id="fig-04_copy_source"><a class="zoom" href="images/04_copy_source.png"><img src="images/04_copy_source.png" alt="長方形と円を窓選択したところ。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-55</span> 長方形と円を窓選択したところ。</figcaption></figure></li>
   <li><p><span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［コピー］</span></span>（<kbd>Ctrl</kbd>+<kbd>C</kbd>）で写し、切り取りなら<span class="ui">［切り取り］</span>（<kbd>Ctrl</kbd>+<kbd>X</kbd>）を使います。</p></li>
-  <li><p>貼り付け先のスケッチ（別のスケッチ、別のドキュメントでも可）を開き、<span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［貼り付け］</span></span>（<kbd>Ctrl</kbd>+<kbd>V</kbd>）を押します。</p>
+  <li><p>貼り付け先のスケッチ（別のスケッチ、別のプロジェクトでも可）を開き、<span class="path">リボンの<span class="ui">［スケッチ］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［貼り付け］</span></span>（<kbd>Ctrl</kbd>+<kbd>V</kbd>）を押します。</p>
     <figure id="fig-04_paste_result"><a class="zoom" href="images/04_paste_result.png"><img src="images/04_paste_result.png" alt="XY 平面のスケッチで窓選択してコピーした長方形と円を、XZ 平面の新しいスケッチに貼り付けたところ。選んだ要素の間の拘束も一緒に貼られます。" width="560" height="400" loading="lazy"></a><figcaption><span class="figno">図 4-56</span> XY 平面のスケッチで窓選択してコピーした長方形と円を、XZ 平面の新しいスケッチに貼り付けたところ。選んだ要素の間の拘束も一緒に貼られます。</figcaption></figure></li>
 </ol>
 <ul>
   <li><p>貼り付けた図形は、少しずらした位置に置かれます。貼り付けは 1 回の変更です。</p></li>
-  <li><p>同じドキュメントの中なら、投影した線は投影のまま貼られます。別のドキュメントに貼ると、固定の線になります。</p></li>
+  <li><p>同じプロジェクトの中なら、投影した線は投影のまま貼られます。別のプロジェクトに貼ると、固定の線になります。</p></li>
   <li><p>貼り付けた要素は、元の要素との関係（フィーチャからの追従）を失い、新しい要素になります。</p></li>
   <li><p>他のアプリでコピーした文字を貼ろうとしても、何も起きず、知らせが出ます。</p></li>
 </ul>

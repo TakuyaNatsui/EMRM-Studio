@@ -39,7 +39,7 @@
 <li><a href="10_parameters.html"><span class="chno">第 10 章</span> パラメータと式</a></li>
 <li><a href="11_configurations.html"><span class="chno">第 11 章</span> 構成</a></li>
 <li><a href="12_inspect.html"><span class="chno">第 12 章</span> 検査</a></li>
-<li class="current"><a href="13_files.html" aria-current="page"><span class="chno">第 13 章</span> ファイル</a><ol class="toc-sections"><li><a href="13_files.html#overview"><span class="secno">13.1</span> ファイルの形式</a></li><li><a href="13_files.html#new"><span class="secno">13.2</span> 新規作成とテンプレート</a></li><li><a href="13_files.html#open"><span class="secno">13.3</span> 開く</a></li><li><a href="13_files.html#save"><span class="secno">13.4</span> 保存する</a></li><li><a href="13_files.html#close"><span class="secno">13.5</span> 閉じる・終了する</a></li><li><a href="13_files.html#import"><span class="secno">13.6</span> インポート</a></li><li><a href="13_files.html#repair"><span class="secno">13.7</span> 形状チェックと修復</a></li><li><a href="13_files.html#export"><span class="secno">13.8</span> エクスポート</a></li><li><a href="13_files.html#recovery"><span class="secno">13.9</span> 自動回復</a></li><li><a href="13_files.html#lock"><span class="secno">13.10</span> ファイルのロック</a></li><li><a href="13_files.html#storage"><span class="secno">13.11</span> 同梱キャッシュと外部の格納先</a></li></ol></li>
+<li class="current"><a href="13_files.html" aria-current="page"><span class="chno">第 13 章</span> ファイル</a><ol class="toc-sections"><li><a href="13_files.html#overview"><span class="secno">13.1</span> ファイルの形式</a></li><li><a href="13_files.html#new"><span class="secno">13.2</span> 新規作成とテンプレート</a></li><li><a href="13_files.html#open"><span class="secno">13.3</span> 開く</a></li><li><a href="13_files.html#save"><span class="secno">13.4</span> 保存する</a></li><li><a href="13_files.html#close"><span class="secno">13.5</span> 閉じる・終了する</a></li><li><a href="13_files.html#import"><span class="secno">13.6</span> インポート</a></li><li><a href="13_files.html#emrm-cad"><span class="secno">13.7</span> EMRM-CAD とのやり取り</a></li><li><a href="13_files.html#repair"><span class="secno">13.8</span> 形状チェックと修復</a></li><li><a href="13_files.html#export"><span class="secno">13.9</span> エクスポート</a></li><li><a href="13_files.html#recovery"><span class="secno">13.10</span> 自動回復</a></li><li><a href="13_files.html#lock"><span class="secno">13.11</span> ファイルのロック</a></li><li><a href="13_files.html#storage"><span class="secno">13.12</span> 同梱キャッシュと外部の格納先</a></li></ol></li>
 <li class="toc-part" role="presentation">第 II 部　電磁場解析</li>
 <li><a href="14_em_intro.html"><span class="chno">第 14 章</span> 電磁場解析のはじめに</a></li>
 <li><a href="15_em_first.html"><span class="chno">第 15 章</span> はじめての電磁場解析（ソレノイド）</a></li>
@@ -81,21 +81,25 @@
 <li><a href="#import"><span class="secno">13.6</span> インポート</a></li>
 <li class="sub"><a href="#import-options">インポートのオプション</a></li>
 <li class="sub"><a href="#import-source">元のファイルを消しても開ける</a></li>
-<li><a href="#repair"><span class="secno">13.7</span> 形状チェックと修復</a></li>
-<li><a href="#export"><span class="secno">13.8</span> エクスポート</a></li>
+<li><a href="#emrm-cad"><span class="secno">13.7</span> EMRM-CAD とのやり取り</a></li>
+<li class="sub"><a href="#emrm-cad-import">EMRM-CAD のパーツをインポートする</a></li>
+<li class="sub"><a href="#emrm-cad-update">元のファイルから更新する</a></li>
+<li class="sub"><a href="#emrm-cad-export">EMRM-CAD にエクスポートする</a></li>
+<li><a href="#repair"><span class="secno">13.8</span> 形状チェックと修復</a></li>
+<li><a href="#export"><span class="secno">13.9</span> エクスポート</a></li>
 <li class="sub"><a href="#export-options">形式ごとのオプション</a></li>
 <li class="sub"><a href="#export-range">範囲と座標系</a></li>
-<li><a href="#recovery"><span class="secno">13.9</span> 自動回復</a></li>
-<li><a href="#lock"><span class="secno">13.10</span> ファイルのロック</a></li>
-<li><a href="#storage"><span class="secno">13.11</span> 同梱キャッシュと外部の格納先</a></li>
+<li><a href="#recovery"><span class="secno">13.10</span> 自動回復</a></li>
+<li><a href="#lock"><span class="secno">13.11</span> ファイルのロック</a></li>
+<li><a href="#storage"><span class="secno">13.12</span> 同梱キャッシュと外部の格納先</a></li>
 <li class="sub"><a href="#storage-cache">同梱キャッシュと「未検証」</a></li>
 <li class="sub"><a href="#storage-external">外部の格納先</a></li>
 </ol>
 </nav>
-<p>この章では、ドキュメントを作る・開く・保存する操作と、STEP などの他の形式のインポート・エクスポート、取り込んだ形状の修復を説明します。異常終了や同時に開いたときに作業を守る仕組み（自動回復・ロック）と、ファイルの中身（同梱キャッシュ・外部の格納先）も説明します。読み終えると、他の CAD のデータを取り込んで直し、編集して書き出せるようになります。</p>
+<p>この章では、プロジェクトを作る・開く・保存する操作と、STEP などの他の形式のインポート・エクスポート、取り込んだ形状の修復を説明します。異常終了や同時に開いたときに作業を守る仕組み（自動回復・ロック）と、ファイルの中身（同梱キャッシュ・外部の格納先）も説明します。読み終えると、他の CAD のデータを取り込んで直し、編集して書き出せるようになります。</p>
 
 <h2 id="overview"><span class="secno">13.1</span> ファイルの形式</h2>
-<p>mcad のドキュメントは、拡張子 <code>.mcad</code> の 1 つのファイルです。中にはフィーチャの定義・パラメータ・結果の要約・サムネイルのほか、取り込んだ形状のデータと計算結果のキャッシュが入ります。フォルダの検索パスやプロジェクトの設定は要りません。ファイルを渡せば、相手も同じ形を開けます。</p>
+<p>EMRM-Studio のプロジェクトは、拡張子 <code>.emrm</code> の 1 つのファイル（プロジェクトファイル）です。中にはフィーチャの定義・パラメータ・結果の要約・サムネイルのほか、取り込んだ形状のデータと計算結果のキャッシュが入ります。フォルダの検索パスの設定は要りません。ファイルを渡せば、相手も同じ形を開けます。</p>
 <div class="table-wrap"><table>
   <caption>取り込める形式と書き出せる形式</caption>
   <thead><tr><th>形式</th><th>拡張子</th><th>インポート</th><th>エクスポート</th></tr></thead>
@@ -111,65 +115,65 @@
   </tbody>
 </table></div>
 <p>STEP・IGES・BREP は形状（面と辺をもつ B-rep）で、STL・OBJ・PLY・3MF は三角形のメッシュです。メッシュは、形を表す面のかたまりとして取り込みます（編集の制限は<a href="#import-options">インポートのオプション</a>にあります）。</p>
-<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor のプロジェクト ファイル（<code>.ipj</code>）に当たるものはありません。mcad のドキュメントは単独のファイルです。</p></aside>
+<aside class="inventor" role="note"><p class="callout-title">Inventor との違い</p><p>Inventor のプロジェクト ファイル（<code>.ipj</code>）に当たるものはありません。EMRM-Studio の「プロジェクト」は、形状と解析の設定を 1 つに入れた単独のファイル（<code>.emrm</code>）のことです。</p></aside>
 
 <h2 id="new"><span class="secno">13.2</span> 新規作成とテンプレート</h2>
-<p>ドキュメントは、テンプレート（出発点になる空のドキュメント）から作ります。組み込みのテンプレートは<span class="ui">［標準（mm）］</span>と<span class="ui">［標準（in）］</span>で、違いは長さの単位だけです。</p>
+<p>プロジェクトは、テンプレート（出発点になる空のプロジェクト）から作ります。組み込みのテンプレートは<span class="ui">［標準（mm）］</span>と<span class="ui">［標準（in）］</span>で、違いは長さの単位だけです。</p>
 <ol class="steps">
-  <li><p><span class="path">クイック アクセス ツールバーの<span class="ui">［新規］</span></span>（<kbd>Ctrl</kbd>+<kbd>N</kbd>）を押すと、既定のテンプレートで新しいドキュメントが開きます。名前は<span class="ui doc">［無題 1］</span>、<span class="ui doc">［無題 2］</span>… の順です。</p></li>
+  <li><p><span class="path">クイック アクセス ツールバーの<span class="ui">［新規］</span></span>（<kbd>Ctrl</kbd>+<kbd>N</kbd>）を押すと、既定のテンプレートで新しいプロジェクトが開きます。名前は<span class="ui doc">［無題 1］</span>、<span class="ui doc">［無題 2］</span>… の順です。</p></li>
   <li><p>テンプレートを選びたいときは、<span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［テンプレートから新規作成］</span></span>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>）を押します。一覧からテンプレートを選び、<span class="ui">［作成］</span>を押します。</p>
     <figure id="fig-13_new_document"><a class="zoom" href="images/13_new_document.png"><img src="images/13_new_document.png" alt="テンプレートの一覧。選んだテンプレートの説明が下に出ます。［既定に設定］を押すと、&lt;kbd&gt;Ctrl&lt;/kbd&gt;+&lt;kbd&gt;N&lt;/kbd&gt; で使うテンプレートになります。" width="460" height="340" loading="lazy"></a><figcaption><span class="figno">図 13-1</span> テンプレートの一覧。選んだテンプレートの説明が下に出ます。<span class="ui">［既定に設定］</span>を押すと、<kbd>Ctrl</kbd>+<kbd>N</kbd> で使うテンプレートになります。</figcaption></figure></li>
 </ol>
-<p>自分のテンプレートは、設定済みのドキュメントから作ります。単位・パラメータ・スケッチ・フィーチャを入れたドキュメントを開き、<span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［テンプレートとして保存］</span></span>を押してテンプレート名を入力します。保存したテンプレートは、設定のフォルダの <code>templates</code> に <code>.mcad</code> として置かれ、次から一覧に出ます。<span class="ui">［テンプレートのフォルダを開く］</span>で、そのフォルダを開けます。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>テンプレートから作ったドキュメントは、新しい無題のドキュメントです。保存先は無く、テンプレートのファイルは変わりません。計算結果のキャッシュは持ち込みません。作成者は、オプションの<span class="ui">［新しいドキュメントの作成者］</span>です（空なら、このコンピュータのユーザー名）。</p></aside>
+<p>自分のテンプレートは、設定済みのプロジェクトから作ります。単位・パラメータ・スケッチ・フィーチャを入れたプロジェクトを開き、<span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［テンプレートとして保存］</span></span>を押してテンプレート名を入力します。保存したテンプレートは、設定のフォルダの <code>templates</code> に <code>.mcad</code> として置かれ、次から一覧に出ます。<span class="ui">［テンプレートのフォルダを開く］</span>で、そのフォルダを開けます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>テンプレートから作ったプロジェクトは、新しい無題のプロジェクトです。保存先は無く、テンプレートのファイルは変わりません。計算結果のキャッシュは持ち込みません。作成者は、オプションの<span class="ui">［新しいプロジェクトの作成者］</span>です（空なら、このコンピュータのユーザー名）。</p></aside>
 
 <h2 id="open"><span class="secno">13.3</span> 開く</h2>
 <ol class="steps">
   <li><p><span class="path">クイック アクセス ツールバーの<span class="ui">［開く］</span></span>（<kbd>Ctrl</kbd>+<kbd>O</kbd>）を押します。ファイルのダイアログが開きます。種類の既定は<span class="ui">［対応しているすべてのファイル］</span>です。</p></li>
-  <li><p>ドキュメント（<code>.mcad</code>）を選ぶと、新しいタブに開きます。STEP などを選ぶと、新しいドキュメントを作って<a href="#import">インポート</a>のダイアログが出ます。</p></li>
+  <li><p>プロジェクトファイル（<code>.emrm</code>・<code>.mcad</code>）を選ぶと、新しいタブに開きます。STEP などを選ぶと、新しいプロジェクトを作って<a href="#import">インポート</a>のダイアログが出ます。</p></li>
 </ol>
-<p>複数のドキュメントはタブで切り替えます（<span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［次のドキュメント］</span></span>は <kbd>Ctrl</kbd>+<kbd>Tab</kbd>、<span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［前のドキュメント］</span></span>は <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd>）。すでに開いているファイルをもう一度開くと、新しく開かず、そのタブが前に出ます。開けなかったときは、右下の知らせに理由が出ます（<a href="29_troubleshooting.html#open-fail">第 29 章</a>）。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>ほかのソフトや手作業で作られた、UTF-16 の対にならない半端な文字（サロゲート）が名前や文字に入っているドキュメントは、そのままでは保存できません。そのため、その文字を <code>U+FFFD</code>（置き換えの文字）に置き換えて開き、右下の知らせに「…の不正な文字 n 個を U+FFFD に置き換えました」と出します。保存すると、置き換えた文字で書かれます。</p></aside>
-<p>最近のドキュメントは、リボンの<span class="ui">［ファイル］</span>のメニューの<span class="ui">［最近使ったドキュメント］</span>に、新しい順に 10 件まで並びます。選ぶと開きます。</p>
-<figure id="fig-13_file_recent"><a class="zoom" href="images/13_file_recent.png"><img src="images/13_file_recent.png" alt="［最近使ったドキュメント］のサブメニュー。ファイルの名前が、新しい順に並びます。" width="179" height="72" loading="lazy"></a><figcaption><span class="figno">図 13-2</span> <span class="ui">［最近使ったドキュメント］</span>のサブメニュー。ファイルの名前が、新しい順に並びます。</figcaption></figure>
+<p>複数のプロジェクトはタブで切り替えます（<span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［次のプロジェクト］</span></span>は <kbd>Ctrl</kbd>+<kbd>Tab</kbd>、<span class="path">リボンの<span class="ui">［表示］</span>タブ → <span class="ui">［ウィンドウ］</span>パネル → <span class="ui">［前のプロジェクト］</span></span>は <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Tab</kbd>）。すでに開いているファイルをもう一度開くと、新しく開かず、そのタブが前に出ます。開けなかったときは、右下の知らせに理由が出ます（<a href="29_troubleshooting.html#open-fail">第 29 章</a>）。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>ほかのソフトや手作業で作られた、UTF-16 の対にならない半端な文字（サロゲート）が名前や文字に入っているプロジェクトは、そのままでは保存できません。そのため、その文字を <code>U+FFFD</code>（置き換えの文字）に置き換えて開き、右下の知らせに「…の不正な文字 n 個を U+FFFD に置き換えました」と出します。保存すると、置き換えた文字で書かれます。</p></aside>
+<p>最近のプロジェクトは、リボンの<span class="ui">［ファイル］</span>のメニューの<span class="ui">［最近使ったプロジェクト］</span>に、新しい順に 10 件まで並びます。選ぶと開きます。</p>
+<figure id="fig-13_file_recent"><a class="zoom" href="images/13_file_recent.png"><img src="images/13_file_recent.png" alt="［最近使ったプロジェクト］のサブメニュー。ファイルの名前が、新しい順に並びます。" width="179" height="72" loading="lazy"></a><figcaption><span class="figno">図 13-2</span> <span class="ui">［最近使ったプロジェクト］</span>のサブメニュー。ファイルの名前が、新しい順に並びます。</figcaption></figure>
 <ul>
-  <li><p>開いたドキュメントのほかに、保存したドキュメントも並びます。メニューには名前だけが出ます。項目にマウスを合わせると、フォルダを含むパスが出ます。</p></li>
-  <li><p>移動や削除でファイルが無くなった項目は、灰色になって選べません。最近のドキュメントが 1 つも無いときは、灰色の<span class="ui">［（最近使ったドキュメントはありません）］</span>が 1 行だけ出ます。</p></li>
-  <li><p>メニュー バーにも、同じ<span class="ui">［最近使ったドキュメント］</span>があります。メニュー バーは、<span class="ui">［オプション］</span>の<span class="ui">［画面］</span>ページで<span class="ui">［リボンの上にメニュー バーも表示］</span>を入れて、mcad を起動し直すと出ます。</p></li>
+  <li><p>開いたプロジェクトのほかに、保存したプロジェクトも並びます。メニューには名前だけが出ます。項目にマウスを合わせると、フォルダを含むパスが出ます。</p></li>
+  <li><p>移動や削除でファイルが無くなった項目は、灰色になって選べません。最近のプロジェクトが 1 つも無いときは、灰色の<span class="ui">［（最近使ったプロジェクトはありません）］</span>が 1 行だけ出ます。</p></li>
+  <li><p>メニュー バーにも、同じ<span class="ui">［最近使ったプロジェクト］</span>があります。メニュー バーは、<span class="ui">［オプション］</span>の<span class="ui">［画面］</span>ページで<span class="ui">［リボンの上にメニュー バーも表示］</span>を入れて、mcad を起動し直すと出ます。</p></li>
 </ul>
 <aside class="try"><p class="callout-title">この機能を試す</p><p class="try-sample">題材: <code>samples/plate_with_holes.mcad</code> （<a href="00_intro.html#samples">題材の一覧と開き方</a>）</p>
-  <p>題材を開き、タブの名前を右クリックします。<span class="ui">［保存］</span>・<span class="ui">［名前を付けて保存］</span>・<span class="ui">［閉じる］</span>・<span class="ui">［ほかのドキュメントを閉じる］</span>・<span class="ui">［すべてのドキュメントを閉じる］</span>・<span class="ui">［ファイル パスをコピー］</span>が出ます。</p>
+  <p>題材を開き、タブの名前を右クリックします。<span class="ui">［保存］</span>・<span class="ui">［名前を付けて保存］</span>・<span class="ui">［閉じる］</span>・<span class="ui">［ほかのプロジェクトを閉じる］</span>・<span class="ui">［すべてのプロジェクトを閉じる］</span>・<span class="ui">［ファイル パスをコピー］</span>が出ます。</p>
 </aside>
 
 <h2 id="save"><span class="secno">13.4</span> 保存する</h2>
 <p>ファイルの操作は、リボンの左上の<span class="ui">［ファイル］</span>のメニューにまとまっています。</p>
-<figure id="fig-13_file_menu"><a class="zoom" href="images/13_file_menu.png"><img src="images/13_file_menu.png" alt="［ファイル］のメニュー。新規・開く・最近使ったドキュメント・保存・インポート・エクスポート・終了があります。" width="289" height="294" loading="lazy"></a><figcaption><span class="figno">図 13-3</span> <span class="ui">［ファイル］</span>のメニュー。新規・開く・最近使ったドキュメント・保存・インポート・エクスポート・終了があります。</figcaption></figure>
+<figure id="fig-13_file_menu"><a class="zoom" href="images/13_file_menu.png"><img src="images/13_file_menu.png" alt="［ファイル］のメニュー。新規・開く・最近使ったプロジェクト・保存・インポート・エクスポート・終了があります。" width="289" height="318" loading="lazy"></a><figcaption><span class="figno">図 13-3</span> <span class="ui">［ファイル］</span>のメニュー。新規・開く・最近使ったプロジェクト・保存・インポート・エクスポート・終了があります。</figcaption></figure>
 <div class="table-wrap"><table>
   <thead><tr><th>コマンド</th><th>動作</th></tr></thead>
   <tbody>
-    <tr><th scope="row"><span class="ui">［保存］</span>（<kbd>Ctrl</kbd>+<kbd>S</kbd>）</th><td>今のファイルに上書きします。まだ保存していないドキュメントは、名前と場所を尋ねます</td></tr>
+    <tr><th scope="row"><span class="ui">［保存］</span>（<kbd>Ctrl</kbd>+<kbd>S</kbd>）</th><td>今のファイルに上書きします。まだ保存していないプロジェクトは、名前と場所を尋ねます</td></tr>
     <tr><th scope="row"><span class="ui">［名前を付けて保存］</span>（<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd>）</th><td>別の名前で保存します。以後の保存先と、タブの名前が新しいものになります</td></tr>
-    <tr><th scope="row"><span class="ui">［コピーを保存］</span></th><td>開いているドキュメントは変えずに、コピーを書きます</td></tr>
+    <tr><th scope="row"><span class="ui">［コピーを保存］</span></th><td>開いているプロジェクトは変えずに、コピーを書きます</td></tr>
   </tbody>
 </table></div>
 <p>保存すると、タブの名前の <code>*</code>（未保存の印）が消えて、右下に<code>…に保存しました</code>と出ます。保存は、一時ファイルに書いてから置き換えるので、途中で止まっても元のファイルは壊れません。保存のときに、前の版を <code>名前.mcad.bak</code> として残します（<span class="ui">［保存時に残すバックアップの数］</span>を増やすと <code>.bak2</code>… も残ります。1〜9）。</p>
 <p>保存できないとき（読み取り専用・ディスクが一杯・パスが長すぎるなど）は、理由が知らせに出ます（<a href="29_troubleshooting.html#save-fail">第 29 章</a>）。</p>
 
 <h2 id="close"><span class="secno">13.5</span> 閉じる・終了する</h2>
-<p><span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［閉じる］</span></span>（<kbd>Ctrl</kbd>+<kbd>W</kbd>）か、タブの <strong>×</strong> で、ドキュメントを閉じます。保存していない変更があると、「…には保存していない変更があります。保存しますか?」と確認が出ます。<span class="ui">［保存］</span>・<span class="ui">［破棄］</span>・<span class="ui">［キャンセル］</span>から選びます。<span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［終了］</span></span>（<kbd>Ctrl</kbd>+<kbd>Q</kbd>）でアプリを終えるときも、開いているドキュメントごとに同じ確認が出ます。</p>
+<p><span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［閉じる］</span></span>（<kbd>Ctrl</kbd>+<kbd>W</kbd>）か、タブの <strong>×</strong> で、プロジェクトを閉じます。保存していない変更があると、「…には保存していない変更があります。保存しますか?」と確認が出ます。<span class="ui">［保存］</span>・<span class="ui">［破棄］</span>・<span class="ui">［キャンセル］</span>から選びます。<span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［終了］</span></span>（<kbd>Ctrl</kbd>+<kbd>Q</kbd>）でアプリを終えるときも、開いているプロジェクトごとに同じ確認が出ます。</p>
 
 <h2 id="import"><span class="secno">13.6</span> インポート</h2>
-<p>他の CAD のデータは、<strong>インポート</strong>でドキュメントに取り込みます。ファイルは一度だけ読まれ、形状はドキュメントの中に保存されます。取り込んだあとは、元のファイルを消しても、開き直せて再計算もできます。</p>
+<p>他の CAD のデータは、<strong>インポート</strong>でプロジェクトに取り込みます。ファイルは一度だけ読まれ、形状はプロジェクトの中に保存されます。取り込んだあとは、元のファイルを消しても、開き直せて再計算もできます。</p>
 <ol class="steps">
   <li><p>開いているパーツに取り込むときは、<span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［挿入］</span>パネル → <span class="ui">［インポート］</span></span>をクリックします。<span class="ui">［インポート］</span>のダイアログが出ます。</p></li>
   <li><p><span class="ui">［ファイル］</span>に取り込むファイルを入力するか、<span class="ui">［参照］</span>で選びます。<span class="ui">［形式］</span>は拡張子で自動で選ばれます。</p>
-    <figure id="fig-13_import_dialog"><a class="zoom" href="images/13_import_dialog.png"><img src="images/13_import_dialog.png" alt="［インポート］のダイアログ。［インポート先］は今のパーツです。［オプション］は形式によって変わります。" width="480" height="339" loading="lazy"></a><figcaption><span class="figno">図 13-4</span> <span class="ui">［インポート］</span>のダイアログ。<span class="ui">［インポート先］</span>は今のパーツです。<span class="ui">［オプション］</span>は形式によって変わります。</figcaption></figure></li>
+    <figure id="fig-13_import_dialog"><a class="zoom" href="images/13_import_dialog.png"><img src="images/13_import_dialog.png" alt="［インポート］のダイアログ。［インポート先］は今のパーツです。［オプション］は形式によって変わります。" width="480" height="307" loading="lazy"></a><figcaption><span class="figno">図 13-4</span> <span class="ui">［インポート］</span>のダイアログ。<span class="ui">［インポート先］</span>は今のパーツです。<span class="ui">［オプション］</span>は形式によって変わります。</figcaption></figure></li>
   <li><p><span class="ui">［オプション］</span>を決めます（次の表）。<span class="ui">［インポート］</span>を押します。</p></li>
   <li><p>読み込みは別のプロセスで行うので、大きなファイルでもウィンドウは止まりません。終わると、ブラウザに<span class="ui">［インポート1］</span>のフィーチャとボディが増え、「…からインポートしました」と知らせが出ます。</p>
-    <figure id="fig-13_import_browser"><a class="zoom" href="images/13_import_browser.png"><img src="images/13_import_browser.png" alt="取り込み後のブラウザ。ソリッドとサーフェスのボディが分かれて並び、最後に［インポート1］があります。" width="360" height="272" loading="lazy"></a><figcaption><span class="figno">図 13-5</span> 取り込み後のブラウザ。ソリッドとサーフェスのボディが分かれて並び、最後に<span class="ui">［インポート1］</span>があります。</figcaption></figure></li>
+    <figure id="fig-13_import_browser"><a class="zoom" href="images/13_import_browser.png"><img src="images/13_import_browser.png" alt="取り込み後のブラウザ。ソリッドとサーフェスのボディが分かれて並び、最後に［インポート1］があります。" width="360" height="161" loading="lazy"></a><figcaption><span class="figno">図 13-5</span> 取り込み後のブラウザ。ソリッドとサーフェスのボディが分かれて並び、最後に<span class="ui">［インポート1］</span>があります。</figcaption></figure></li>
 </ol>
-<p><span class="path">クイック アクセス ツールバーの<span class="ui">［開く］</span></span>で STEP などを選んだときは、<span class="ui">［インポート先］</span>が<span class="ui">［新しいドキュメント］</span>になります。<span class="ui">［キャンセル］</span>を押すと、その新しいドキュメントも閉じます。</p>
-<figure id="fig-13_import_open_step"><a class="zoom" href="images/13_import_open_step.png"><img src="images/13_import_open_step.png" alt="［ファイル］→［開く］から STEP を選んだときのダイアログ。取り込んだ形状は、新しいドキュメントに入ります。" width="480" height="339" loading="lazy"></a><figcaption><span class="figno">図 13-6</span> <span class="ui">［ファイル］</span>→<span class="ui">［開く］</span>から STEP を選んだときのダイアログ。取り込んだ形状は、新しいドキュメントに入ります。</figcaption></figure>
+<p><span class="path">クイック アクセス ツールバーの<span class="ui">［開く］</span></span>で STEP などを選んだときは、<span class="ui">［インポート先］</span>が<span class="ui">［新しいプロジェクト］</span>になります。<span class="ui">［キャンセル］</span>を押すと、その新しいプロジェクトも閉じます。</p>
+<figure id="fig-13_import_open_step"><a class="zoom" href="images/13_import_open_step.png"><img src="images/13_import_open_step.png" alt="［ファイル］→［開く］から STEP を選んだときのダイアログ。取り込んだ形状は、新しいプロジェクトに入ります。" width="480" height="307" loading="lazy"></a><figcaption><span class="figno">図 13-6</span> <span class="ui">［ファイル］</span>→<span class="ui">［開く］</span>から STEP を選んだときのダイアログ。取り込んだ形状は、新しいプロジェクトに入ります。</figcaption></figure>
 
 <h3 id="import-options">インポートのオプション</h3>
 <div class="table-wrap"><table>
@@ -182,7 +186,7 @@
     <tr><th scope="row">3MF</th><td><span class="ui">［ファセット角］</span>（単位はファイルに書かれています）</td></tr>
   </tbody>
 </table></div>
-<figure id="fig-13_import_dialog_stl"><a class="zoom" href="images/13_import_dialog_stl.png"><img src="images/13_import_dialog_stl.png" alt="STL のオプション。メッシュには［単位］と［ファセット角］があります。" width="480" height="339" loading="lazy"></a><figcaption><span class="figno">図 13-7</span> STL のオプション。メッシュには<span class="ui">［単位］</span>と<span class="ui">［ファセット角］</span>があります。</figcaption></figure>
+<figure id="fig-13_import_dialog_stl"><a class="zoom" href="images/13_import_dialog_stl.png"><img src="images/13_import_dialog_stl.png" alt="STL のオプション。メッシュには［単位］と［ファセット角］があります。" width="480" height="307" loading="lazy"></a><figcaption><span class="figno">図 13-7</span> STL のオプション。メッシュには<span class="ui">［単位］</span>と<span class="ui">［ファセット角］</span>があります。</figcaption></figure>
 <ul>
   <li><p><span class="ui">［ファセット角］</span>は、法線の差がこの角度より小さい隣り合う三角形を 1 つの面にまとめる角度です。箱なら 6 つの面になります。</p></li>
   <li><p>STEP のアセンブリは、配置済みの部品を平らにしたボディとして取り込みます。名前・色・レイヤー（層）も取り込みます。名前はブラウザの<span class="ui">［ソリッド ボディ］</span>のボディ名になります（<kbd>F2</kbd> で変えられます）。IGES の色と層は読みません。</p></li>
@@ -191,10 +195,36 @@
 </ul>
 
 <h3 id="import-source">元のファイルを消しても開ける</h3>
-<p>ブラウザの<span class="ui">［インポート1］</span>をダブルクリックすると、プロパティ パネルの<span class="ui">［元データ］</span>に、取り込んだファイルの名前と、ドキュメントが持つデータの大きさ・チェックサム（先頭 8 桁）が出ます。読み取り専用です。形状のデータはドキュメントの中にあるので、元のファイルを移動・削除しても影響しません。</p>
-<figure id="fig-13_import_source"><a class="zoom" href="images/13_import_source.png"><img src="images/13_import_source.png" alt="取り込んだデータの情報。名前・大きさ・チェックサムを確認できます。大きさは、元のファイル（この例では 56.5 KB）ではなく、ドキュメントが持つデータのものです。" width="360" height="100" loading="lazy"></a><figcaption><span class="figno">図 13-8</span> 取り込んだデータの情報。名前・大きさ・チェックサムを確認できます。大きさは、元のファイル（この例では 56.5 KB）ではなく、ドキュメントが持つデータのものです。</figcaption></figure>
+<p>ブラウザの<span class="ui">［インポート1］</span>をダブルクリックすると、プロパティ パネルの<span class="ui">［元データ］</span>に、取り込んだファイルの名前と、プロジェクトが持つデータの大きさ・チェックサム（先頭 8 桁）が出ます。読み取り専用です。形状のデータはプロジェクトの中にあるので、元のファイルを移動・削除しても影響しません。</p>
+<figure id="fig-13_import_source"><a class="zoom" href="images/13_import_source.png"><img src="images/13_import_source.png" alt="取り込んだデータの情報。名前・大きさ・チェックサムを確認できます。大きさは、元のファイル（この例では 56.5 KB）ではなく、プロジェクトが持つデータのものです。" width="360" height="100" loading="lazy"></a><figcaption><span class="figno">図 13-8</span> 取り込んだデータの情報。名前・大きさ・チェックサムを確認できます。大きさは、元のファイル（この例では 56.5 KB）ではなく、プロジェクトが持つデータのものです。</figcaption></figure>
 
-<h2 id="repair"><span class="secno">13.7</span> 形状チェックと修復</h2>
+<h2 id="emrm-cad"><span class="secno">13.7</span> EMRM-CAD とのやり取り</h2>
+<p>EMRM-CAD は、EMRM-Studio と同じ CAD の部分をもつモデリング用のソフトウェアです。ファイルの中身は同じ形式で、拡張子だけが違います（EMRM-CAD は <code>.mcad</code>、EMRM-Studio は <code>.emrm</code>）。形を EMRM-CAD で作り、材料・境界条件・解析を EMRM-Studio で設定する、という分け方ができます。</p>
+<ul>
+  <li><p><strong>EMRM-CAD のファイルを丸ごと開く</strong>: <span class="path">クイック アクセス ツールバーの<span class="ui">［開く］</span></span>で <code>.mcad</code> を選ぶと、そのまま開けます。</p></li>
+  <li><p><strong>EMRM-CAD のパーツを今のプロジェクトに足す</strong>: <span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［挿入］</span>パネル → <span class="ui">［インポート］</span></span>で <code>.mcad</code> を選びます（次の手順）。解析の設定をしたプロジェクトに、あとから形を足すときに使います。</p></li>
+  <li><p><strong>EMRM-Studio のモデルを EMRM-CAD に渡す</strong>: <span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［EMRM-CAD にエクスポート］</span></span>で、プロジェクトのコピーを <code>.mcad</code> として保存します。</p></li>
+</ul>
+<h3 id="emrm-cad-import">EMRM-CAD のパーツをインポートする</h3>
+<ol class="steps">
+  <li><p><span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［挿入］</span>パネル → <span class="ui">［インポート］</span></span>をクリックし、<span class="ui">［ファイル］</span>に EMRM-CAD のファイル（<code>.mcad</code>）を選びます。別の EMRM-Studio のプロジェクト（<code>.emrm</code>）も選べます。<span class="ui">［形式］</span>は<span class="ui">［EMRM-CAD・EMRM-Studio のファイル（パーツ）］</span>になります。</p></li>
+  <li><p>ファイルにパーツが 2 つ以上あるときは、<span class="ui">［パーツ］</span>の一覧から取り込むパーツを選びます。</p></li>
+  <li><p><span class="ui">［インポート］</span>を押します。ブラウザに<span class="ui">［インポート1］</span>のフィーチャとボディが増えます。ボディ名・色は EMRM-CAD で付けたものになります。</p></li>
+</ol>
+<p>取り込むのは、パーツを計算した形状です。STEP を経ないので、形の精度は落ちず、日本語のボディ名もそのまま入ります。フィーチャの履歴（スケッチ・押し出しなど）は入らないので、寸法は EMRM-CAD で直します。EMRM-CAD のアセンブリの配置は反映されません。各パーツは、そのパーツの座標のまま入ります。</p>
+<h3 id="emrm-cad-update">元のファイルから更新する</h3>
+<p>EMRM-CAD で形を直したら、EMRM-Studio のブラウザで<span class="ui">［インポート1］</span>を右クリックし、<span class="ui">［元のファイルから更新］</span>を選びます。元のファイルをもう一度読み、同じフィーチャの形を差し替えます。</p>
+<ul>
+  <li><p>フィーチャは同じものなので、ボディの数と並び・面の作りが変わらなければ、材料・境界条件の割り当ては残ります。ボディを足した・消したときは、割り当てを確かめます。</p></li>
+  <li><p>ボディ名・色は、元のファイルのものになります。</p></li>
+  <li><p>更新は 1 回の<span class="ui">［元に戻す］</span>で戻せます。</p></li>
+  <li><p>元のファイルは、プロジェクトファイルのフォルダからの相対パスとファイル名で探します。ファイルを移したときは、ファイルを選ぶダイアログが出ます。プロジェクトには、元のファイルの絶対パスは書きません。</p></li>
+</ul>
+<h3 id="emrm-cad-export">EMRM-CAD にエクスポートする</h3>
+<p><span class="path">メニューの<span class="ui">［ファイル］</span> → <span class="ui">［EMRM-CAD にエクスポート］</span></span>を選び、保存先を決めます。プロジェクトのコピーが <code>.mcad</code> として保存され、今のプロジェクトはそのままです。EMRM-CAD は、解析の設定（スタディ）を中身を変えずに残します。EMRM-CAD で形を直して保存し、そのファイルを EMRM-Studio で開くと、解析の設定もそのまま使えます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>EMRM-Studio で <code>.mcad</code> のファイルを開いて上書き保存しても、EMRM-CAD で開ける形式のままです。保存の形式は、ファイルの拡張子で決まります。</p></aside>
+
+<h2 id="repair"><span class="secno">13.8</span> 形状チェックと修復</h2>
 <p>他の CAD の形状には、隙間・面の向きの誤り・微小な辺などの欠陥があることがあります。欠陥があるとソリッドにならず、穴やフィレットが足せません。<strong>調べる → 直す</strong>の順で対処します。</p>
 <ol class="steps">
   <li><p>取り込んだあとのブラウザで、<span class="ui">［ソリッド ボディ］</span>と<span class="ui">［サーフェス ボディ］</span>の数を見ます。閉じたソリッドになっていない面は、<span class="ui">［サーフェス ボディ］</span>に入ります。</p></li>
@@ -205,7 +235,7 @@
   <li><p><span class="path">リボンの<span class="ui">［3D モデル］</span>タブ → <span class="ui">［修正］</span>パネル → <span class="ui">［修復］</span></span>をクリックします。ボディを選ばずに始めると、すべてのソリッドとサーフェスが対象です。ボディを選んでから始めると、そのボディだけを直します。</p>
     <figure id="fig-13_heal_form"><a class="zoom" href="images/13_heal_form.png"><img src="images/13_heal_form.png" alt="修復のフォーム。［許容差］の範囲で、［縫合］（隙間を閉じてばらばらの面をつなぐ）・［面の向きを揃える］・［小さいエッジを削除］を行います。" width="360" height="265" loading="lazy"></a><figcaption><span class="figno">図 13-10</span> 修復のフォーム。<span class="ui">［許容差］</span>の範囲で、<span class="ui">［縫合］</span>（隙間を閉じてばらばらの面をつなぐ）・<span class="ui">［面の向きを揃える］</span>・<span class="ui">［小さいエッジを削除］</span>を行います。</figcaption></figure></li>
   <li><p><span class="ui">［OK］</span>で確定します。ブラウザに<span class="ui">［修復1］</span>が増え、閉じたシェルはソリッドになります。</p>
-    <figure id="fig-13_heal_done"><a class="zoom" href="images/13_heal_done.png"><img src="images/13_heal_done.png" alt="修復の後。隙間のあったシートが 1 つのソリッドにまとまります。" width="360" height="172" loading="lazy"></a><figcaption><span class="figno">図 13-11</span> 修復の後。隙間のあったシートが 1 つのソリッドにまとまります。</figcaption></figure></li>
+    <figure id="fig-13_heal_done"><a class="zoom" href="images/13_heal_done.png"><img src="images/13_heal_done.png" alt="修復の後。隙間のあったシートが 1 つのソリッドにまとまります。" width="360" height="98" loading="lazy"></a><figcaption><span class="figno">図 13-11</span> 修復の後。隙間のあったシートが 1 つのソリッドにまとまります。</figcaption></figure></li>
   <li><p>検索のダイアログを開いたままなら、<span class="ui">［検索］</span>をもう一度押して、結果を確かめます。</p></li>
 </ol>
 <p>この例では、修復のあとに<code>ギャップ: 許容差 0.00525 mm</code>の警告が出ます。縫合した縁の許容差が、しきい値（既定 <code>0.001 mm</code>）より大きいためです。<span class="ui">［ギャップ（許容差）がこれより大きい］</span>を <code>0.01 mm</code> にして調べ直すと、<code>問題は見つかりませんでした。</code>と出ます。</p>
@@ -216,7 +246,7 @@
   <p><span class="ui">［ファイル］</span>→<span class="ui">［開く］</span>で <code>defective.step</code> を選び、修復を<span class="ui">［なし］</span>のまま取り込みます。<span class="ui">［エラーを検索］</span>で診断し、<span class="ui">［修復］</span>で直します。ほかの題材は <code>samples/README.md</code> にあります。</p>
 </aside>
 
-<h2 id="export"><span class="secno">13.8</span> エクスポート</h2>
+<h2 id="export"><span class="secno">13.9</span> エクスポート</h2>
 <ol class="steps">
   <li><p><span class="path">リボンの<span class="ui">［管理］</span>タブ → <span class="ui">［挿入］</span>パネル → <span class="ui">［エクスポート］</span></span>をクリックします。<span class="ui">［エクスポート］</span>のダイアログが出ます。</p></li>
   <li><p><span class="ui">［形式］</span>を選び、<span class="ui">［ファイル］</span>に保存先を入力するか、<span class="ui">［参照］</span>で選びます。<span class="ui">［オプション］</span>・<span class="ui">［範囲と座標系］</span>を決めます。</p>
@@ -258,52 +288,52 @@
   <p>題材を開き、<span class="ui">［エクスポート］</span>で<span class="ui">［STL］</span>を選びます。<span class="ui">［解像度］</span>を<span class="ui">［高］</span>と<span class="ui">［低］</span>で書き出して、ファイルの大きさを比べます。</p>
 </aside>
 
-<h2 id="recovery"><span class="secno">13.9</span> 自動回復</h2>
-<p>保存していない変更があるドキュメントは、一定の間隔で回復用の写しに自動で書かれます。mcad が異常終了（強制終了・停電など）したあと、次の起動で写しから作業を取り戻せます。</p>
+<h2 id="recovery"><span class="secno">13.10</span> 自動回復</h2>
+<p>保存していない変更があるプロジェクトは、一定の間隔で回復用の写しに自動で書かれます。mcad が異常終了（強制終了・停電など）したあと、次の起動で写しから作業を取り戻せます。</p>
 <ul>
-  <li><p>間隔は、<span class="ui">［オプション］</span>の<span class="ui">［自動回復］</span>ページの<span class="ui">［自動回復の間隔（秒）］</span>です（既定 120 秒。0 で書きません）。<span class="ui">［ドキュメントごとに保持する回復用の写しの数］</span>（既定 3）だけ、古い版も残ります。</p></li>
-  <li><p>正常に保存した・閉じたドキュメントの写しは、消えます。</p></li>
+  <li><p>間隔は、<span class="ui">［オプション］</span>の<span class="ui">［自動回復］</span>ページの<span class="ui">［自動回復の間隔（秒）］</span>です（既定 120 秒。0 で書きません）。<span class="ui">［プロジェクトごとに保持する回復用の写しの数］</span>（既定 3）だけ、古い版も残ります。</p></li>
+  <li><p>正常に保存した・閉じたプロジェクトの写しは、消えます。</p></li>
 </ul>
 <ol class="steps">
-  <li><p>異常終了のあとに mcad を起動すると、<span class="ui">［ドキュメントの復旧］</span>のダイアログが出ます。復旧するドキュメントにチェックを付けます。</p></li>
-  <li><p>一覧の行を選び、<span class="ui">［復旧方法］</span>を選びます。<span class="ui">［未保存のドキュメントとして開く］</span>は、写しを新しいタブに開きます。<span class="ui">［元のファイルを上書きする］</span>は、元のファイルに書き戻します（前の版は <code>.bak</code> に残ります）。<span class="ui">［別の名前で保存］</span>は、<span class="ui">［保存先］</span>に書きます。</p>
-    <figure id="fig-13_recovery_dialog"><a class="zoom" href="images/13_recovery_dialog.png"><img src="images/13_recovery_dialog.png" alt="復旧のダイアログ。写しが複数あるときは、［版］で最新か古い版を選べます。" width="707" height="250" loading="lazy"></a><figcaption><span class="figno">図 13-15</span> 復旧のダイアログ。写しが複数あるときは、<span class="ui">［版］</span>で最新か古い版を選べます。</figcaption></figure></li>
+  <li><p>異常終了のあとに mcad を起動すると、<span class="ui">［プロジェクトの復旧］</span>のダイアログが出ます。復旧するプロジェクトにチェックを付けます。</p></li>
+  <li><p>一覧の行を選び、<span class="ui">［復旧方法］</span>を選びます。<span class="ui">［未保存のプロジェクトとして開く］</span>は、写しを新しいタブに開きます。<span class="ui">［元のファイルを上書きする］</span>は、元のファイルに書き戻します（前の版は <code>.bak</code> に残ります）。<span class="ui">［別の名前で保存］</span>は、<span class="ui">［保存先］</span>に書きます。</p>
+    <figure id="fig-13_recovery_dialog"><a class="zoom" href="images/13_recovery_dialog.png"><img src="images/13_recovery_dialog.png" alt="復旧のダイアログ。写しが複数あるときは、［版］で最新か古い版を選べます。" width="708" height="250" loading="lazy"></a><figcaption><span class="figno">図 13-15</span> 復旧のダイアログ。写しが複数あるときは、<span class="ui">［版］</span>で最新か古い版を選べます。</figcaption></figure></li>
   <li><p><span class="ui">［チェックしたものを開く］</span>を押します。チェックを外した写しと、<span class="ui">［すべて破棄］</span>を押したときの写しは捨てられます。</p></li>
 </ol>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>ダイアログを <kbd>Esc</kbd> や × で閉じると、何もせず、写しは次の起動まで残ります。<span class="ui">［元のファイルを上書きする］</span>は、写しを取ったあとで元のファイルが変わっていた場合と、別のプログラムが使用中の場合は、上書きせずに開くだけにします。</p></aside>
 <p>尋ねずに決めて起動するには、起動のオプション <code>--recover</code> を使います（<a href="27_customize.html#startup">第 27 章</a>）。</p>
 
-<h2 id="lock"><span class="secno">13.10</span> ファイルのロック</h2>
-<p>ドキュメントを開いている間、同じフォルダに <code>名前.mcad.lock</code> という小さなファイルを置きます。別のプロセスや別の人が同じドキュメントを開こうとすると、このファイルを見て、<strong>読み取り専用</strong>で開きます。</p>
-<figure id="fig-13_readonly_tab"><a class="zoom" href="images/13_readonly_tab.png"><img src="images/13_readonly_tab.png" alt="読み取り専用で開いたドキュメントのタブ。名前の後ろに [読み取り専用] が付き、ウィンドウの題名にも付きます。" width="640" height="32" loading="lazy"></a><figcaption><span class="figno">図 13-16</span> 読み取り専用で開いたドキュメントのタブ。名前の後ろに <code>[読み取り専用]</code> が付き、ウィンドウの題名にも付きます。</figcaption></figure>
+<h2 id="lock"><span class="secno">13.11</span> ファイルのロック</h2>
+<p>プロジェクトを開いている間、同じフォルダに <code>名前.emrm.lock</code> という小さなファイルを置きます。別のプロセスや別の人が同じプロジェクトを開こうとすると、このファイルを見て、<strong>読み取り専用</strong>で開きます。</p>
+<figure id="fig-13_readonly_tab"><a class="zoom" href="images/13_readonly_tab.png"><img src="images/13_readonly_tab.png" alt="読み取り専用で開いたプロジェクトのタブ。名前の後ろに [読み取り専用] が付き、ウィンドウの題名にも付きます。" width="640" height="32" loading="lazy"></a><figcaption><span class="figno">図 13-16</span> 読み取り専用で開いたプロジェクトのタブ。名前の後ろに <code>[読み取り専用]</code> が付き、ウィンドウの題名にも付きます。</figcaption></figure>
 <ul>
-  <li><p>読み取り専用のドキュメントは、編集はできますが、そのファイルには保存できません。<span class="ui">［保存］</span>を押すと「…は読み取り専用のため上書きできません。名前を付けて保存しますか?」と尋ね、<span class="ui">［名前を付けて保存］</span>で別のファイルに保存できます。</p></li>
+  <li><p>読み取り専用のプロジェクトは、編集はできますが、そのファイルには保存できません。<span class="ui">［保存］</span>を押すと「…は読み取り専用のため上書きできません。名前を付けて保存しますか?」と尋ね、<span class="ui">［名前を付けて保存］</span>で別のファイルに保存できます。</p></li>
   <li><p>前のプログラムが異常終了してロックが残っているときは、「…のロックが残ったままです（プログラムが異常終了しました）。ロックを引き継いで、編集用に開きますか?」と尋ねます。<span class="ui">［ロックを引き継いで開く］</span>か<span class="ui">［読み取り専用で開く］</span>を選びます。別のコンピュータが開いたまま長く更新がないときも、同じ確認が出ます。</p></li>
-  <li><p>ロックのファイルを作れないとき（読み取り専用のフォルダなど）は、開けますが、「他の利用者には警告されません」と知らせます。フォルダに余分なファイルを置きたくないときは、<span class="ui">［オプション］</span>の<span class="ui">［ファイル］</span>ページで<span class="ui">［開いているドキュメントをロックする］</span>を切ります。</p></li>
+  <li><p>ロックのファイルを作れないとき（読み取り専用のフォルダなど）は、開けますが、「他の利用者には警告されません」と知らせます。フォルダに余分なファイルを置きたくないときは、<span class="ui">［オプション］</span>の<span class="ui">［ファイル］</span>ページで<span class="ui">［開いているプロジェクトをロックする］</span>を切ります。</p></li>
 </ul>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>ロックは、同時に開いたことを知らせる仕組みです。ネットワーク ドライブや同期フォルダでの動作は、実際の環境では確認していません。複数人で使うときは、同時に編集しない運用にします。</p></aside>
 
-<h2 id="storage"><span class="secno">13.11</span> 同梱キャッシュと外部の格納先</h2>
-<p>ドキュメントを保存するとき、計算結果の形状（キャッシュ）を同梱します。開くときに再計算が要らず、すぐに表示されます。大きなインポートデータは、ドキュメントの外のフォルダに置けます。設定は<span class="ui">［オプション］</span>の<span class="ui">［ファイル］</span>ページにあります。</p>
+<h2 id="storage"><span class="secno">13.12</span> 同梱キャッシュと外部の格納先</h2>
+<p>プロジェクトを保存するとき、計算結果の形状（キャッシュ）を同梱します。開くときに再計算が要らず、すぐに表示されます。大きなインポートデータは、プロジェクトの外のフォルダに置けます。設定は<span class="ui">［オプション］</span>の<span class="ui">［ファイル］</span>ページにあります。</p>
 <figure id="fig-13_options_file"><a class="zoom" href="images/13_options_file.png"><img src="images/13_options_file.png" alt="［オプション］の［ファイル］ページ。同梱キャッシュ・外部の格納先・バックアップ・ロック・テンプレートの設定があります。" width="760" height="532" loading="lazy"></a><figcaption><span class="figno">図 13-17</span> <span class="ui">［オプション］</span>の<span class="ui">［ファイル］</span>ページ。同梱キャッシュ・外部の格納先・バックアップ・ロック・テンプレートの設定があります。</figcaption></figure>
 
 <h3 id="storage-cache">同梱キャッシュと「未検証」</h3>
-<p>同梱したキャッシュで開いたドキュメントは、まだ計算し直していない結果なので、ステータスバーに<span class="ui">［未検証の保存済み結果］</span>と出ます。ツールチップには、ファイルに保存されたキャッシュから読み取ったフィーチャの数が出ます。</p>
+<p>同梱したキャッシュで開いたプロジェクトは、まだ計算し直していない結果なので、ステータスバーに<span class="ui">［未検証の保存済み結果］</span>と出ます。ツールチップには、ファイルに保存されたキャッシュから読み取ったフィーチャの数が出ます。</p>
 <figure id="fig-13_unverified_status"><a class="zoom" href="images/13_unverified_status.png"><img src="images/13_unverified_status.png" alt="ステータスバーのエンジンの状態。保存した結果で表示している間、後ろに［未検証の保存済み結果］が付きます。" width="229" height="23" loading="lazy"></a><figcaption><span class="figno">図 13-18</span> ステータスバーのエンジンの状態。保存した結果で表示している間、後ろに<span class="ui">［未検証の保存済み結果］</span>が付きます。</figcaption></figure>
 <figure id="fig-13_unverified_tip"><a class="zoom" href="images/13_unverified_tip.png"><img src="images/13_unverified_tip.png" alt="エンジンの状態にマウスを合わせたときのツールチップ。保存したキャッシュから読み取ったフィーチャの数が出ます。" width="670" height="38" loading="lazy"></a><figcaption><span class="figno">図 13-19</span> エンジンの状態にマウスを合わせたときのツールチップ。保存したキャッシュから読み取ったフィーチャの数が出ます。</figcaption></figure>
 <ul>
   <li><p>フィーチャを編集すると、先端までを計算し直し、<span class="ui">［未検証の保存済み結果］</span>が消えます。エクスポートは同梱の結果を使わず、計算し直してから書きます。</p></li>
   <li><p>図面のビューも、保存したビューからすぐに表示します。計算し直して確かめるまで、ブラウザのビューの行とキャンバスのビューの左上に小さく<span class="ui">［未確認］</span>と出ます。操作の手が空くと数秒で確かめて消えます。保存したビューが計算し直したビューと違っていたら（ファイルが mcad の外で変更されたなど）、計算し直したビューに置き換えて通知します。印刷とエクスポートは、確かめてから書きます。</p></li>
-  <li><p>ファイルを小さくしたいときは、<span class="ui">［形状のキャッシュをドキュメントに保存する］</span>を切ります。出どころの分からないドキュメントは、<span class="ui">［形状キャッシュ］</span>ページの<span class="ui">［ドキュメントに同梱されたキャッシュを使う］</span>を切ると、必ず計算し直して開きます。</p></li>
+  <li><p>ファイルを小さくしたいときは、<span class="ui">［形状のキャッシュをプロジェクトに保存する］</span>を切ります。出どころの分からないプロジェクトは、<span class="ui">［形状キャッシュ］</span>ページの<span class="ui">［プロジェクトに同梱されたキャッシュを使う］</span>を切ると、必ず計算し直して開きます。</p></li>
 </ul>
 
 <h3 id="storage-external">外部の格納先</h3>
-<p><span class="ui">［これより大きいインポートデータはドキュメントの外に保存（MB）］</span>を 1 以上にすると、その大きさ以上のインポートデータは、ドキュメントの隣の <code>名前.mcadsim</code> フォルダに置かれます。ドキュメントには、チェックサムだけが入ります。既定の 0 は、すべてをドキュメントの中に入れます。</p>
+<p><span class="ui">［これより大きいインポートデータはプロジェクトファイルの外に保存（MB）］</span>を 1 以上にすると、その大きさ以上のインポートデータは、プロジェクトファイルの隣の <code>名前.mcadsim</code> フォルダに置かれます。プロジェクトファイルには、チェックサムだけが入ります。既定の 0 は、すべてをプロジェクトファイルの中に入れます。</p>
 <ul>
   <li><p>設定は、<span class="ui">［OK］</span>か<span class="ui">［適用］</span>を押すとすぐに効きます。mcad を起動し直す必要はありません。効くのは、設定を変えたあとに取り込むデータです。すでに取り込んだデータの置き場所は変わりません。</p></li>
-  <li><p>基準になる大きさは、取り込んだあとにドキュメントが持つデータの大きさです（<a href="#import-source">元のファイルを消しても開ける</a>で見る、プロパティ パネルの<span class="ui">［元データ］</span>の大きさ）。元のファイルより小さいことがあります。</p></li>
-  <li><p>ドキュメントを別の場所へコピーするときは、<code>名前.mcadsim</code> フォルダも一緒にコピーします。<span class="ui">［名前を付けて保存］</span>では、格納先も一緒に写されます。</p></li>
-  <li><p>格納先を移動・改名しても、同じフォルダにある <code>.mcadsim</code> フォルダのうち、そのドキュメントのものが見つかります。見つからないと、そのデータを使う<span class="ui">［インポート］</span>のフィーチャが「データ … が見つかりませんでした」のエラーになります。ドキュメントは開けます。</p></li>
+  <li><p>基準になる大きさは、取り込んだあとにプロジェクトが持つデータの大きさです（<a href="#import-source">元のファイルを消しても開ける</a>で見る、プロパティ パネルの<span class="ui">［元データ］</span>の大きさ）。元のファイルより小さいことがあります。</p></li>
+  <li><p>プロジェクトを別の場所へコピーするときは、<code>名前.mcadsim</code> フォルダも一緒にコピーします。<span class="ui">［名前を付けて保存］</span>では、格納先も一緒に写されます。</p></li>
+  <li><p>格納先を移動・改名しても、同じフォルダにある <code>.mcadsim</code> フォルダのうち、そのプロジェクトのものが見つかります。見つからないと、そのデータを使う<span class="ui">［インポート］</span>のフィーチャが「データ … が見つかりませんでした」のエラーになります。プロジェクトは開けます。</p></li>
 </ul>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>外部の格納先の整理（使われなくなったデータを消す画面）はまだありません。</p></aside>
 

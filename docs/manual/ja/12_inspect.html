@@ -82,7 +82,7 @@
 <li><a href="#mass"><span class="secno">12.3</span> 物理プロパティ</a></li>
 <li class="sub"><a href="#mass-density">密度を上書きする</a></li>
 <li><a href="#material"><span class="secno">12.4</span> 材料</a></li>
-<li class="sub"><a href="#material-edit">ドキュメントの材料を編集する</a></li>
+<li class="sub"><a href="#material-edit">プロジェクトの材料を編集する</a></li>
 <li><a href="#appearance"><span class="secno">12.5</span> 外観（色と透明度）</a></li>
 <li><a href="#errors"><span class="secno">12.6</span> エラーを検索</a></li>
 <li><a href="#region"><span class="secno">12.7</span> 領域のプロパティ</a></li>
@@ -166,12 +166,12 @@
   <li><p>測った面やエッジが無くなったときは、値が<span class="ui">［見つかりません］</span>の警告になって残ります。計測は削除されません。</p></li>
   <li><p>名前は、行を選んで <kbd>F2</kbd> で変えます。削除は、行を選んで <kbd>Del</kbd>、または右クリックの<span class="ui">［計測を削除］</span>です。</p></li>
   <li><p>ボディ全体と作業フィーチャの計測は、ブラウザに残せません。</p></li>
-  <li><p>残した計測は、ドキュメントに保存されます。</p></li>
+  <li><p>残した計測は、プロジェクトに保存されます。</p></li>
 </ul>
 <figure id="fig-12_measure_edge"><a class="zoom" href="images/12_measure_edge.png"><img src="images/12_measure_edge.png" alt="エッジを 1 つ選んだとき。値は［長さ］だけです。［選択 2］に 2 つ目を選ぶと、距離や角度が増えます。" width="274" height="280" loading="lazy"></a><figcaption><span class="figno">図 12-8</span> エッジを 1 つ選んだとき。値は<span class="ui">［長さ］</span>だけです。<span class="ui">［選択 2］</span>に 2 つ目を選ぶと、距離や角度が増えます。</figcaption></figure>
 <ul>
   <li><p><span class="ui">［すべてコピー］</span>は、ドックの内容をテキストでクリップボードに写します。</p></li>
-  <li><p>値の単位は、ドキュメントの単位です（<span class="ui">［単位と精度］</span>）。</p></li>
+  <li><p>値の単位は、プロジェクトの単位です（<span class="ui">［単位と精度］</span>）。</p></li>
 </ul>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>計測のツールは、パーツのモードで使います。スケッチを編集している間は使えません。残した計測を、ビューに常に描く設定はありません（値はブラウザの<span class="ui">［計測］</span>に出ます）。</p></aside>
 
@@ -202,7 +202,7 @@
   <li><p><span class="ui">［密度を上書き］</span>を押します。<span class="ui">［更新］</span>を押すと、新しい質量になります。</p>
     <figure id="fig-12_mass_override"><a class="zoom" href="images/12_mass_override.png"><img src="images/12_mass_override.png" alt="鋼の板の密度を 8 g/cm³ に上書きしたあと。材料の表示が鋼（変更）になり、質量は 0.451913 kg に変わりました。" width="364" height="463" loading="lazy"></a><figcaption><span class="figno">図 12-10</span> 鋼の板の密度を <code>8 g/cm³</code> に上書きしたあと。材料の表示が<code>鋼（変更）</code>になり、質量は <code>0.451913 kg</code> に変わりました。</figcaption></figure></li>
 </ol>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>上書きは、ドキュメントの中の材料の値を変えます（同梱のライブラリは変わりません）。材料の無いパーツでは、先に材料を選びます。ボディごとに材料が違うときは、<a href="#material">材料</a>のダイアログで変えます。</p></aside>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>上書きは、プロジェクトの中の材料の値を変えます（同梱のライブラリは変わりません）。材料の無いパーツでは、先に材料を選びます。ボディごとに材料が違うときは、<a href="#material">材料</a>のダイアログで変えます。</p></aside>
 <ul>
   <li><p><span class="ui">［クリップボード］</span>は、値をテキストでコピーします。</p></li>
   <li><p>質量の単位（<code>kg</code>・<code>g</code>）は、リボンの<span class="ui">［ツール］</span>タブ →<span class="ui">［オプション］</span>パネル →<span class="ui">［単位と精度］</span>で決めます。</p></li>
@@ -219,17 +219,17 @@
   <li><p>左の一覧で材料を選びます。右に、その材料の物性と出典が出ます。</p>
     <figure id="fig-12_material_dialog"><a class="zoom" href="images/12_material_dialog.png"><img src="images/12_material_dialog.png" alt="材料のダイアログ。上の行に、割り当て先（ボディに割り当て: 押し出し2 のボディ）が出ます。［黄銅 C26000］を選んだところです。" width="489" height="428" loading="lazy"></a><figcaption><span class="figno">図 12-11</span> 材料のダイアログ。上の行に、割り当て先（<code>ボディに割り当て: 押し出し2 のボディ</code>）が出ます。<span class="ui">［黄銅 C26000］</span>を選んだところです。</figcaption></figure></li>
   <li><p><span class="ui">［選択範囲に割り当て］</span>を押します。ダイアログは開いたままなので、ほかのボディを選んで続けて割り当てられます。終わったら<span class="ui">［閉じる］</span>で閉じます。</p>
-    <figure id="fig-12_material_assigned"><a class="zoom" href="images/12_material_assigned.png"><img src="images/12_material_assigned.png" alt="割り当てた後。ブラウザでボディを選ぶと、プロパティ パネルの［材料］が［黄銅 C26000］になり、色も黄銅色です。" width="361" height="753" loading="lazy"></a><figcaption><span class="figno">図 12-12</span> 割り当てた後。ブラウザでボディを選ぶと、プロパティ パネルの<span class="ui">［材料］</span>が<span class="ui">［黄銅 C26000］</span>になり、色も黄銅色です。</figcaption></figure></li>
+    <figure id="fig-12_material_assigned"><a class="zoom" href="images/12_material_assigned.png"><img src="images/12_material_assigned.png" alt="割り当てた後。ブラウザでボディを選ぶと、プロパティ パネルの［材料］が［黄銅 C26000］になり、色も黄銅色です。" width="361" height="597" loading="lazy"></a><figcaption><span class="figno">図 12-12</span> 割り当てた後。ブラウザでボディを選ぶと、プロパティ パネルの<span class="ui">［材料］</span>が<span class="ui">［黄銅 C26000］</span>になり、色も黄銅色です。</figcaption></figure></li>
 </ol>
 <ul>
-  <li><p>一覧の分類は<span class="ui">［ドキュメント材料］</span>（このドキュメントが持つ材料）と、同梱のライブラリです。ライブラリには、<span class="ui">［一般］</span>・<span class="ui">［鋼］</span>・<span class="ui">［ステンレス鋼 304］</span>・<span class="ui">［アルミニウム 6061］</span>・<span class="ui">［銅 C11000］</span>・<span class="ui">［焼なまし銅（IACS）］</span>・<span class="ui">［黄銅 C26000］</span>・<span class="ui">［真空］</span>があります。物性の値ごとに、出典が書かれています。</p></li>
-  <li><p>割り当てると、ライブラリの材料の値がドキュメントに写されます。ライブラリが後で変わっても、ドキュメントの値は変わりません。「<code>ライブラリにこの材料の新しい値があります。</code>」と知らせます。</p></li>
+  <li><p>一覧の分類は<span class="ui">［プロジェクトの材料］</span>（このプロジェクトが持つ材料）と、同梱のライブラリです。ライブラリには、<span class="ui">［一般］</span>・<span class="ui">［鋼］</span>・<span class="ui">［ステンレス鋼 304］</span>・<span class="ui">［アルミニウム 6061］</span>・<span class="ui">［銅 C11000］</span>・<span class="ui">［焼なまし銅（IACS）］</span>・<span class="ui">［黄銅 C26000］</span>・<span class="ui">［真空］</span>があります。物性の値ごとに、出典が書かれています。</p></li>
+  <li><p>割り当てると、ライブラリの材料の値がプロジェクトに写されます。ライブラリが後で変わっても、プロジェクトの値は変わりません。「<code>ライブラリにこの材料の新しい値があります。</code>」と知らせます。</p></li>
   <li><p><span class="ui">［割り当てを解除］</span>は、ボディの材料を外してパーツの材料に戻し、パーツの材料を外して既定の材料（<span class="ui">［一般］</span>、1 g/cm³）に戻します。</p></li>
   <li><p>密度の優先順位は、ボディの材料 → パーツの材料 → 既定の材料です。</p></li>
 </ul>
-<h3 id="material-edit">ドキュメントの材料を編集する</h3>
-<p>右下の<span class="ui">［ドキュメント材料の編集］</span>で、ドキュメントが持つ材料の<span class="ui">［名前］</span>・<span class="ui">［密度］</span>・<span class="ui">［ヤング率］</span>・<span class="ui">［ポアソン比］</span>を書き換えて、<span class="ui">［変更を適用］</span>を押します。ライブラリの材料を選んだ状態で編集すると、先にドキュメントに写されます。</p>
-<aside class="note" role="note"><p class="callout-title">注意</p><p>利用者のライブラリ（材料の追加・保存）はありません。値を変えたいときは、ドキュメントの材料を編集します。<span class="ui">［焼なまし銅（IACS）］</span>と<span class="ui">［真空］</span>は、電磁場解析の物性（導電率・比誘電率・比透磁率）を持ちます（<a href="26_step_export.html">第 26 章</a>）。</p></aside>
+<h3 id="material-edit">プロジェクトの材料を編集する</h3>
+<p>右下の<span class="ui">［プロジェクトの材料の編集］</span>で、プロジェクトが持つ材料の<span class="ui">［名前］</span>・<span class="ui">［密度］</span>・<span class="ui">［ヤング率］</span>・<span class="ui">［ポアソン比］</span>を書き換えて、<span class="ui">［変更を適用］</span>を押します。ライブラリの材料を選んだ状態で編集すると、先にプロジェクトに写されます。</p>
+<aside class="note" role="note"><p class="callout-title">注意</p><p>利用者のライブラリ（材料の追加・保存）はありません。値を変えたいときは、プロジェクトの材料を編集します。<span class="ui">［焼なまし銅（IACS）］</span>と<span class="ui">［真空］</span>は、電磁場解析の物性（導電率・比誘電率・比透磁率）を持ちます（<a href="26_step_export.html">第 26 章</a>）。</p></aside>
 
 <h2 id="appearance"><span class="secno">12.5</span> 外観（色と透明度）</h2>
 <p>面やボディに、色と透明度を付けます。色は、ビューの表示と、STEP のエクスポートに効きます。</p>
@@ -245,7 +245,7 @@
 <ul>
   <li><p>色は、<strong>面 → ボディ → 材料</strong>の順に優先されます。面に付けた色が、ボディの色に勝ちます。</p></li>
   <li><p><span class="ui">［クリア］</span>（か<span class="ui">［外観をクリア］</span>）は、選んだ面・ボディに付けた色を消して、材料の色に戻します。</p></li>
-  <li><p>外観の変更は、1 回が 1 つの Undo の項目で、ドキュメントに保存されます。形は再計算されません。</p></li>
+  <li><p>外観の変更は、1 回が 1 つの Undo の項目で、プロジェクトに保存されます。形は再計算されません。</p></li>
   <li><p>STEP にエクスポートすると、ボディと面の色が入ります。読み戻しても同じ色になります。</p></li>
 </ul>
 <aside class="note" role="note"><p class="callout-title">注意</p><p>フィーチャ単位の外観（フィーチャが作った面すべてに色を付ける）と、Inventor の「調整」のようなスポイトの操作、テクスチャや反射の設定はありません。</p></aside>
